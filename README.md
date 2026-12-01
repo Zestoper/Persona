@@ -4,7 +4,7 @@
 ## 시연 영상
 https://github.com/user-attachments/assets/b0226802-2a45-4306-920b-298deb094659
 
-**서비스**: https://persona-peach-rho.vercel.app
+**서비스**: https://persona.junyoungp.dev
 > 백엔드는 Render 무료 플랜이라 처음 접속 시 서버가 깨어나는 데 최대 1분 정도 걸립니다.
 
 ---
