@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@dicebear/core": "^9.4.3",
+    "@dicebear/lorelei": "^9.4.3",
     "axios": "^1.16.1",
     "lucide-react": "^1.55.0",
     "react": "^19.2.6",

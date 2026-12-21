@@ -107,7 +107,7 @@ export default function ProfilePage() {
           <form onSubmit={handleNicknameSave} style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
             <input type="text" value={nickname} onChange={(e) => setNickname(e.target.value)}
               placeholder="새 닉네임" style={inputStyle} required
-              onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+              onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
               onBlur={(e) => e.target.style.borderColor = c.borderStrong}
             />
             {nicknameMsg && (
@@ -116,7 +116,7 @@ export default function ProfilePage() {
               </p>
             )}
             <button type="submit" disabled={isNicknameSaving}
-              style={{ background: isNicknameSaving ? '#c7d2fe' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 600, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isNicknameSaving ? 'not-allowed' : 'pointer', fontSize: '0.9375rem' }}
+              style={{ background: isNicknameSaving ? '#c3ccff' : '#2b4cff', color: 'white', fontWeight: 600, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isNicknameSaving ? 'not-allowed' : 'pointer', fontSize: '0.9375rem' }}
             >
               {isNicknameSaving ? '저장 중...' : '변경하기'}
             </button>
@@ -128,17 +128,17 @@ export default function ProfilePage() {
           <form onSubmit={handlePasswordSave} style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
             <input type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })}
               placeholder="현재 비밀번호" style={inputStyle} required
-              onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+              onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
               onBlur={(e) => e.target.style.borderColor = c.borderStrong}
             />
             <input type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })}
               placeholder="새 비밀번호 (8자 이상)" style={inputStyle} required
-              onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+              onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
               onBlur={(e) => e.target.style.borderColor = c.borderStrong}
             />
             <input type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })}
               placeholder="새 비밀번호 확인" style={inputStyle} required
-              onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+              onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
               onBlur={(e) => e.target.style.borderColor = c.borderStrong}
             />
             {pwMsg && (
@@ -147,7 +147,7 @@ export default function ProfilePage() {
               </p>
             )}
             <button type="submit" disabled={isPwSaving}
-              style={{ background: isPwSaving ? '#c7d2fe' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 600, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isPwSaving ? 'not-allowed' : 'pointer', fontSize: '0.9375rem' }}
+              style={{ background: isPwSaving ? '#c3ccff' : '#2b4cff', color: 'white', fontWeight: 600, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isPwSaving ? 'not-allowed' : 'pointer', fontSize: '0.9375rem' }}
             >
               {isPwSaving ? '변경 중...' : '변경하기'}
             </button>

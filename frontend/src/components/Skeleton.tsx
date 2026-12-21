@@ -12,7 +12,7 @@ export function Skeleton({ width = '100%', height = '1rem', borderRadius = '6px'
   return (
     <div style={{
       width, height, borderRadius,
-      background: c.isDark ? '#374151' : '#e5e7eb',
+      background: c.bgSoft,
       animation: 'skeleton-pulse 1.5s ease-in-out infinite',
       ...style,
     }} />
@@ -20,20 +20,17 @@ export function Skeleton({ width = '100%', height = '1rem', borderRadius = '6px'
 }
 
 export function SkeletonCard({ c }: { c: ReturnType<typeof useThemeColors> }) {
+  const block = (h: string, w: string, r = '6px') => (
+    <div style={{ height: h, width: w, borderRadius: r, background: c.bgSoft, animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
+  )
   return (
-    <div style={{ background: c.bgCard, borderRadius: '16px', padding: '1.25rem', border: `1px solid ${c.border}` }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-        <div style={{ width: 42, height: 42, borderRadius: '50%', background: c.isDark ? '#374151' : '#e5e7eb', flexShrink: 0, animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
-          <div style={{ height: '0.875rem', width: '55%', borderRadius: '6px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
-          <div style={{ height: '0.6875rem', width: '30%', borderRadius: '999px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
-        </div>
+    <div style={{ background: c.bgCard, borderRadius: '24px', padding: '0.75rem 0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
+      <div style={{ aspectRatio: '1 / 1', borderRadius: '18px', background: c.bgSoft, animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
+      <div style={{ padding: '0.25rem 0.375rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        {block('1rem', '60%')}
+        {block('0.75rem', '40%')}
+        {block('0.75rem', '90%')}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', marginBottom: '0.75rem' }}>
-        <div style={{ height: '0.8125rem', width: '100%', borderRadius: '6px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
-        <div style={{ height: '0.8125rem', width: '75%', borderRadius: '6px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
-      </div>
-      <div style={{ height: '0.75rem', width: '40%', borderRadius: '6px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
       <style>{`@keyframes skeleton-pulse { 0%,100% { opacity:1 } 50% { opacity:0.45 } }`}</style>
     </div>
   )
@@ -42,10 +39,10 @@ export function SkeletonCard({ c }: { c: ReturnType<typeof useThemeColors> }) {
 export function SkeletonRow({ c }: { c: ReturnType<typeof useThemeColors> }) {
   return (
     <div style={{ background: c.bgCard, borderRadius: '14px', padding: '1.125rem 1.25rem', border: `1px solid ${c.border}`, display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
-      <div style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
+      <div style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, background: c.bgSoft, animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
-        <div style={{ height: '0.875rem', width: '45%', borderRadius: '6px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
-        <div style={{ height: '0.75rem', width: '65%', borderRadius: '6px', background: c.isDark ? '#374151' : '#e5e7eb', animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
+        <div style={{ height: '0.875rem', width: '45%', borderRadius: '6px', background: c.bgSoft, animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
+        <div style={{ height: '0.75rem', width: '65%', borderRadius: '6px', background: c.bgSoft, animation: 'skeleton-pulse 1.5s ease-in-out infinite' }} />
       </div>
       <style>{`@keyframes skeleton-pulse { 0%,100% { opacity:1 } 50% { opacity:0.45 } }`}</style>
     </div>

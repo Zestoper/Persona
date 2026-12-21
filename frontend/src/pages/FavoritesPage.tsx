@@ -74,7 +74,7 @@ export default function FavoritesPage() {
             </p>
             <button
               onClick={() => navigate('/marketplace')}
-              style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 2rem', fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer' }}
+              style={{ background: '#2b4cff', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 2rem', fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer' }}
             >
               마켓플레이스 둘러보기
             </button>
@@ -82,7 +82,7 @@ export default function FavoritesPage() {
         )}
 
         {!isLoading && personas.length > 0 && (
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(210px, 1fr))', gap: '1rem' }}>
             {personas.map((persona) => (
               <PersonaCard
                 key={persona.id}

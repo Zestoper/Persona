@@ -130,7 +130,7 @@ export default function PersonaDetailPage() {
   return (
     <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage, transition: 'background 0.2s ease' }}>
 
-      <div style={{ background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', padding: isMobile ? '2rem 1rem' : '2.5rem 1.5rem' }}>
+      <div style={{ background: '#2b4cff', padding: isMobile ? '2rem 1rem' : '2.5rem 1.5rem' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto' }}>
           <button
             onClick={() => navigate(-1)}
@@ -168,7 +168,7 @@ export default function PersonaDetailPage() {
         {tags.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', marginBottom: '1.5rem' }}>
             {tags.map((tag) => (
-              <span key={tag} style={{ background: c.isDark ? '#312e81' : '#eef2ff', color: '#6366f1', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500 }}>
+              <span key={tag} style={{ background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500 }}>
                 #{tag}
               </span>
             ))}
@@ -178,7 +178,7 @@ export default function PersonaDetailPage() {
         <div style={{ display: 'flex', gap: '0.625rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
           <button
             onClick={handleChat}
-            style={{ flex: '1 1 auto', minWidth: isMobile ? '100%' : '160px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 1.5rem', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(99,102,241,0.35)' }}
+            style={{ flex: '1 1 auto', minWidth: isMobile ? '100%' : '160px', background: '#2b4cff', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 1.5rem', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(43,76,255,0.35)' }}
           >
             대화 시작하기
           </button>
@@ -253,9 +253,9 @@ export default function PersonaDetailPage() {
                   onClick={() => setReportReason(r)}
                   style={{
                     padding: '0.625rem 1rem', borderRadius: '10px', textAlign: 'left', cursor: 'pointer',
-                    border: `1.5px solid ${reportReason === r ? '#6366f1' : c.borderStrong}`,
-                    background: reportReason === r ? (c.isDark ? '#312e81' : '#eef2ff') : c.bgSoft,
-                    color: reportReason === r ? '#6366f1' : c.textLabel,
+                    border: `1.5px solid ${reportReason === r ? '#2b4cff' : c.borderStrong}`,
+                    background: reportReason === r ? (c.isDark ? '#1c2350' : '#edf0ff') : c.bgSoft,
+                    color: reportReason === r ? '#2b4cff' : c.textLabel,
                     fontWeight: reportReason === r ? 600 : 400,
                     fontSize: '0.9375rem',
                   }}

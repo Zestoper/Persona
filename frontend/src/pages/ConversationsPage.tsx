@@ -49,7 +49,7 @@ export default function ConversationsPage() {
   return (
     <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage, transition: 'background 0.2s ease' }}>
 
-      <div style={{ background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', padding: isMobile ? '1.75rem 1rem' : '2rem 1.5rem' }}>
+      <div style={{ background: '#2b4cff', padding: isMobile ? '1.75rem 1rem' : '2rem 1.5rem' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto' }}>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.375rem' }}>Conversations</p>
           <h1 style={{ color: 'white', fontSize: isMobile ? '1.375rem' : '1.625rem', fontWeight: 700, margin: 0 }}>내 대화 목록</h1>
@@ -72,7 +72,7 @@ export default function ConversationsPage() {
             <p style={{ color: c.textSecondary, marginBottom: '1.5rem' }}>아직 대화 기록이 없어요</p>
             <button
               onClick={() => navigate('/')}
-              style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 2rem', fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer' }}
+              style={{ background: '#2b4cff', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 2rem', fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer' }}
             >
               캐릭터 둘러보기
             </button>
@@ -128,7 +128,7 @@ function ConversationRow({
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.25rem' }}>
-          <span style={{ fontWeight: 600, color: hovered ? '#6366f1' : c.textPrimary, fontSize: '0.9375rem', transition: 'color 0.15s' }}>
+          <span style={{ fontWeight: 600, color: hovered ? '#2b4cff' : c.textPrimary, fontSize: '0.9375rem', transition: 'color 0.15s' }}>
             {conv.persona_name}
           </span>
           <span style={{ fontSize: '0.75rem', color: c.textMuted, flexShrink: 0 }}>
@@ -140,7 +140,7 @@ function ConversationRow({
         </p>
       </div>
 
-      <span style={{ color: hovered ? '#6366f1' : c.textMuted, fontSize: '1rem', flexShrink: 0, transition: 'color 0.15s' }}>›</span>
+      <span style={{ color: hovered ? '#2b4cff' : c.textMuted, fontSize: '1rem', flexShrink: 0, transition: 'color 0.15s' }}>›</span>
     </div>
   )
 }

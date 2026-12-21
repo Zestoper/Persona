@@ -53,11 +53,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: c.isDark ? '#0f172a' : 'linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fdf2f8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', transition: 'background 0.2s ease' }}>
+    <div style={{ minHeight: '100vh', background: c.bgPage, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', transition: 'background 0.2s ease' }}>
       <div style={{ width: '100%', maxWidth: '420px' }}>
 
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', borderRadius: '16px', marginBottom: '1rem', boxShadow: '0 8px 24px rgba(99,102,241,0.35)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px', background: '#2b4cff', borderRadius: '16px', marginBottom: '1rem', boxShadow: '0 8px 24px rgba(43,76,255,0.35)' }}>
             <span style={{ color: 'white', fontWeight: 800, fontSize: '1.125rem', letterSpacing: '-0.03em' }}>P</span>
           </div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: c.textPrimary, marginBottom: '0.25rem' }}>Persona</h1>
@@ -72,7 +72,7 @@ export default function LoginPage() {
               <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, color: c.textLabel, marginBottom: '0.5rem' }}>이메일</label>
               <input type="email" name="email" value={form.email} onChange={handleChange}
                 placeholder="example@email.com" required style={inputStyle}
-                onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
                 onBlur={(e) => e.target.style.borderColor = c.borderStrong}
               />
             </div>
@@ -81,7 +81,7 @@ export default function LoginPage() {
               <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, color: c.textLabel, marginBottom: '0.5rem' }}>비밀번호</label>
               <input type="password" name="password" value={form.password} onChange={handleChange}
                 placeholder="비밀번호 입력" required style={inputStyle}
-                onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
                 onBlur={(e) => e.target.style.borderColor = c.borderStrong}
               />
             </div>
@@ -105,7 +105,7 @@ export default function LoginPage() {
             )}
 
             <button type="submit" disabled={isLoading}
-              style={{ width: '100%', background: isLoading ? '#c7d2fe' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 700, fontSize: '0.9375rem', padding: '0.875rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer', marginTop: '0.375rem', boxShadow: isLoading ? 'none' : '0 4px 16px rgba(99,102,241,0.35)' }}
+              style={{ width: '100%', background: isLoading ? '#c3ccff' : '#2b4cff', color: 'white', fontWeight: 700, fontSize: '0.9375rem', padding: '0.875rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer', marginTop: '0.375rem', boxShadow: isLoading ? 'none' : '0 4px 16px rgba(43,76,255,0.35)' }}
             >
               {isLoading ? '로그인 중...' : '로그인'}
             </button>
@@ -136,7 +136,7 @@ export default function LoginPage() {
 
           <p style={{ textAlign: 'center', fontSize: '0.875rem', color: c.textMuted, marginTop: '1.5rem' }}>
             계정이 없으신가요?{' '}
-            <Link to="/register" style={{ color: '#6366f1', fontWeight: 600, textDecoration: 'none' }}>
+            <Link to="/register" style={{ color: '#2b4cff', fontWeight: 600, textDecoration: 'none' }}>
               회원가입
             </Link>
           </p>

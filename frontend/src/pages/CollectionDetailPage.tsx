@@ -117,7 +117,7 @@ export default function CollectionDetailPage() {
             <p style={{ color: c.textSecondary, fontSize: '1rem' }}>아직 이 컬렉션에 페르소나가 없어요</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(210px, 1fr))', gap: '1rem' }}>
             {collection.personas.map((persona) => (
               <PersonaCard
                 key={persona.id}

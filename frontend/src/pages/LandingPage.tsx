@@ -1,255 +1,129 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ArrowRight, BookOpen, LayoutGrid, MessageCircle, Moon, UserRoundPen, Wand2 } from 'lucide-react'
+import api from '../api/client'
 import { useThemeColors } from '../hooks/useThemeColors'
 import { useIsMobile } from '../hooks/useIsMobile'
-import { ArrowRight, Check, Lock, Moon, Store, UserRoundPen, Wand2, Zap } from 'lucide-react'
+import PersonaAvatar from '../components/PersonaAvatar'
+import type { PersonaCardData as Persona } from '../components/PersonaCard'
 
+// 실제로 있는 기능만 적는다
 const FEATURES = [
-  {
-    icon: UserRoundPen,
-    title: '나만의 AI 캐릭터',
-    desc: '이름, 성격, 말투, 배경스토리까지 직접 설정해서 세상에 하나뿐인 AI 친구를 만들어보세요.',
-  },
-  {
-    icon: Zap,
-    title: '실시간 스트리밍 대화',
-    desc: '답변이 한 글자씩 실시간으로 생성되어 마치 실제로 대화하는 것 같은 경험을 제공해요.',
-  },
-  {
-    icon: Wand2,
-    title: 'AI 자동 설계',
-    desc: '이름만 입력하면 AI가 성격, 배경스토리, 말투를 자동으로 제안해줘요. 10초 만에 완성.',
-  },
-  {
-    icon: Store,
-    title: '마켓플레이스',
-    desc: '다른 사람이 만든 캐릭터와 대화하고, 내 캐릭터를 공개해서 공유할 수 있어요.',
-  },
-  {
-    icon: Moon,
-    title: '다크모드 지원',
-    desc: '눈이 편한 다크모드를 지원해요. 취향에 맞게 언제든지 전환할 수 있어요.',
-  },
-  {
-    icon: Lock,
-    title: '안전한 개인정보',
-    desc: '대화 내용은 암호화되어 안전하게 저장되며, 비공개 캐릭터는 본인만 볼 수 있어요.',
-  },
+  { icon: UserRoundPen, title: '나만의 AI 캐릭터', desc: '이름 · 성격 · 말투 · 배경스토리를 직접 정해서 캐릭터를 만들어요.' },
+  { icon: Wand2, title: 'AI 자동 채우기', desc: '이름만 적으면 AI가 성격 · 배경 · 말투를 제안해요.' },
+  { icon: MessageCircle, title: '실시간 스트리밍 대화', desc: '답변이 타이핑하듯 바로바로 보여요. 새로고침해도 대화가 남아요.' },
+  { icon: BookOpen, title: '설정집', desc: '세계관 · 인물 · 사건을 적어 두면 메시지마다 관련된 설정만 골라 대화에 반영해요.' },
+  { icon: LayoutGrid, title: '탐색 · 컬렉션', desc: '다른 사람이 공개한 캐릭터를 찾아보고 내 계정으로 복사해 고칠 수 있어요.' },
+  { icon: Moon, title: '다크 모드', desc: '밝은 화면과 어두운 화면을 언제든 바꿀 수 있어요.' },
 ]
 
 const STEPS = [
-  { num: '01', title: '캐릭터 만들기', desc: '이름과 성격을 입력하거나 AI 자동 생성으로 캐릭터를 설계하세요.' },
-  { num: '02', title: '대화 시작', desc: '만들어진 캐릭터와 바로 대화를 시작하세요. 설정한 성격 그대로 반응해요.' },
-  { num: '03', title: '공유 & 발견', desc: '캐릭터를 공개해서 다른 사람들과 공유하고, 마켓플레이스에서 새 캐릭터를 발견하세요.' },
-]
-
-const DEMO_MESSAGES = [
-  { role: 'user', text: '안녕! 오늘 어떻게 지냈어?' },
-  { role: 'ai', text: '어머, 드디어 왔구나! 나는 오늘 책을 세 권이나 읽었어. 너는? 뭔가 재미있는 일 있었어?' },
-  { role: 'user', text: '회사에서 발표가 있었는데 잘 됐어!' },
-  { role: 'ai', text: '정말?! 대박이다!! 역시 네가 잘 할 줄 알았어! 어떤 내용으로 발표했어? 나 너무 궁금한데~' },
+  { num: '1', title: '캐릭터 만들기', desc: '직접 적거나 AI 자동 채우기로 시작해요.' },
+  { num: '2', title: '바로 대화', desc: '정한 성격과 말투 그대로 답해요.' },
+  { num: '3', title: '공개하고 발견하기', desc: '공개하면 다른 사람도 만나기 · 탐색에서 대화할 수 있어요.' },
 ]
 
 export default function LandingPage() {
   const navigate = useNavigate()
   const c = useThemeColors()
   const isMobile = useIsMobile()
-  const [visibleMsg, setVisibleMsg] = useState(0)
 
+  // 히어로에는 실제 공개 캐릭터를 대화 많은 순으로 보여준다
+  const [top, setTop] = useState<Persona[] | null>(null)
   useEffect(() => {
-    if (visibleMsg >= DEMO_MESSAGES.length) return
-    const t = setTimeout(() => setVisibleMsg((v) => v + 1), 900)
-    return () => clearTimeout(t)
-  }, [visibleMsg])
+    api.get('/personas/public', { params: { sort: 'popular', skip: 0, limit: 6 } })
+      .then((res) => setTop(res.data))
+      .catch(() => setTop([]))
+  }, [])
+
+  const btnInk: React.CSSProperties = {
+    height: 54, padding: '0 1.75rem', borderRadius: 27, border: 'none', cursor: 'pointer',
+    background: c.accent, color: '#fff', fontWeight: 800, fontSize: '1rem',
+    display: 'inline-flex', alignItems: 'center', gap: 8,
+  }
+  const btnSoft: React.CSSProperties = { ...btnInk, background: c.bgCard, color: c.textPrimary }
 
   return (
-    <div style={{ background: c.bgPage, transition: 'background 0.2s ease' }}>
-
-      <section style={{ background: c.bgHero, padding: isMobile ? '3.5rem 1rem 4rem' : '5rem 1.5rem 6rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
-
-        <div style={{ position: 'absolute', top: '-80px', left: '50%', transform: 'translateX(-50%)', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
-
-        <div style={{ maxWidth: '720px', margin: '0 auto', position: 'relative' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.15)', borderRadius: '999px', padding: '0.375rem 1rem', marginBottom: '1.5rem' }}>
-            <span style={{ width: '6px', height: '6px', background: '#10b981', borderRadius: '50%', display: 'inline-block', animation: 'pulse 2s infinite' }} />
-            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.8125rem', fontWeight: 600 }}>지금 바로 무료로 시작할 수 있어요</span>
-          </div>
-
-          <h1 style={{ color: 'white', fontSize: isMobile ? '2rem' : '3rem', fontWeight: 800, lineHeight: 1.2, marginBottom: '1.25rem', letterSpacing: '-0.02em' }}>
-            내가 만든 AI 캐릭터와<br />대화하는 경험
+    <div style={{ background: c.bgPage }}>
+      <section style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '2.5rem 1rem 3rem' : '4.5rem 2rem 5rem', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.05fr 1fr', gap: isMobile ? '2.5rem' : '3rem', alignItems: 'center' }}>
+        <div>
+          <h1 style={{ fontSize: isMobile ? '2.25rem' : '3.5rem', fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.045em', color: c.textPrimary, margin: 0 }}>
+            성격과 말투를 정한<br />AI 캐릭터와 대화해요
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: isMobile ? '1rem' : '1.125rem', lineHeight: 1.7, marginBottom: '2rem', maxWidth: '540px', margin: '0 auto 2rem' }}>
-            성격, 말투, 배경스토리를 직접 설정한 나만의 AI 캐릭터를 만들고,
-            마켓플레이스에서 다른 사람들의 캐릭터와 대화해보세요.
+          <p style={{ marginTop: '1.25rem', fontSize: isMobile ? '1rem' : '1.125rem', lineHeight: 1.75, color: c.textSecondary, maxWidth: 480 }}>
+            직접 만든 캐릭터와 이야기하고 다른 사람이 공개한 캐릭터도 넘겨보며 만나보세요.
           </p>
-
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => navigate('/register')}
-              style={{ background: 'white', color: '#6366f1', border: 'none', borderRadius: '14px', padding: isMobile ? '0.875rem 1.75rem' : '1rem 2.5rem', fontSize: isMobile ? '0.9375rem' : '1.0625rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 20px rgba(0,0,0,0.15)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}
-            >
-              무료로 시작하기 <ArrowRight size={18} />
-            </button>
-            <button
-              onClick={() => navigate('/marketplace')}
-              style={{ background: 'rgba(255,255,255,0.15)', color: 'white', border: '1.5px solid rgba(255,255,255,0.3)', borderRadius: '14px', padding: isMobile ? '0.875rem 1.75rem' : '1rem 2.5rem', fontSize: isMobile ? '0.9375rem' : '1.0625rem', fontWeight: 600, cursor: 'pointer' }}
-            >
-              마켓플레이스 둘러보기
-            </button>
+          <div style={{ display: 'flex', gap: '0.75rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+            <button style={btnInk} onClick={() => navigate('/meet')}>캐릭터 만나기 <ArrowRight size={18} /></button>
+            <button style={btnSoft} onClick={() => navigate('/register')}>무료로 시작하기</button>
           </div>
         </div>
 
-        <div style={{ maxWidth: '380px', margin: isMobile ? '2.5rem auto 0' : '3.5rem auto 0', background: c.isDark ? '#1e293b' : 'white', borderRadius: '20px', padding: '1.25rem', boxShadow: '0 20px 60px rgba(0,0,0,0.25)', textAlign: 'left' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1rem', paddingBottom: '0.875rem', borderBottom: `1px solid ${c.border}` }}>
-            <div style={{ width: '36px', height: '36px', background: 'linear-gradient(135deg, #f59e0b, #ef4444)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 700, color: 'white' }}>소</div>
-            <div>
-              <p style={{ fontWeight: 700, color: c.textPrimary, margin: 0, fontSize: '0.9375rem' }}>소피아</p>
-              <p style={{ fontSize: '0.6875rem', color: '#10b981', margin: 0 }}>온라인</p>
+        <div style={{ background: c.bgCard, borderRadius: 32, padding: isMobile ? '1rem' : '1.5rem' }}>
+          <p style={{ fontSize: '0.8125rem', fontWeight: 800, color: c.accent, margin: '0.25rem 0.25rem 0.875rem' }}>지금 대화 많은 캐릭터</p>
+          {top === null && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+              {[0, 1, 2].map((i) => <div key={i} style={{ aspectRatio: '1 / 1', borderRadius: 22, background: c.bgSoft, animation: 'pulse 1.5s ease-in-out infinite' }} />)}
             </div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem', minHeight: '140px' }}>
-            {DEMO_MESSAGES.slice(0, visibleMsg).map((msg, i) => (
-              <div key={i} style={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
-                <div style={{
-                  padding: '0.5rem 0.875rem',
-                  borderRadius: msg.role === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
-                  fontSize: '0.8125rem', lineHeight: 1.5, maxWidth: '85%',
-                  background: msg.role === 'user' ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' : c.bgSoft,
-                  color: msg.role === 'user' ? 'white' : c.textPrimary,
-                }}>
-                  {msg.text}
-                </div>
-              </div>
-            ))}
-            {visibleMsg < DEMO_MESSAGES.length && (
-              <div style={{ display: 'flex', gap: '4px', padding: '0.5rem 0.875rem', alignSelf: 'flex-start' }}>
-                {[0,1,2].map((j) => (
-                  <span key={j} style={{ width: '6px', height: '6px', borderRadius: '50%', background: c.textMuted, display: 'inline-block', animation: 'typingBounce 1.2s ease infinite', animationDelay: `${j * 0.2}s` }} />
-                ))}
-              </div>
-            )}
-          </div>
+          )}
+          {top !== null && top.length === 0 && (
+            <p style={{ padding: '2rem 0.25rem', color: c.textMuted, fontSize: '0.9375rem' }}>아직 공개된 캐릭터가 없어요. 첫 캐릭터를 만들어 보세요.</p>
+          )}
+          {top !== null && top.length > 0 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+              {top.slice(0, isMobile ? 3 : 6).map((p, i) => (
+                <button
+                  key={p.id}
+                  onClick={() => navigate(`/persona/${p.id}`)}
+                  style={{ gridColumn: i === 0 && !isMobile ? 'span 2' : undefined, gridRow: i === 0 && !isMobile ? 'span 2' : undefined, border: 'none', background: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', position: 'relative' }}
+                >
+                  <PersonaAvatar name={p.name} avatarUrl={p.avatar_url} size="100%" radius="22px" />
+                  <span style={{ position: 'absolute', left: 8, right: 8, bottom: 8, padding: '0.3rem 0.6rem', borderRadius: 10, background: 'rgba(20,20,20,0.7)', color: '#fff', fontSize: i === 0 ? '0.875rem' : '0.75rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {p.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <section style={{ background: c.bgCard, borderBottom: `1px solid ${c.border}` }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '2.5rem 1.5rem', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', textAlign: 'center' }}>
-          {[
-            { num: '1,000+', label: '공개 캐릭터' },
-            { num: '50,000+', label: '누적 대화' },
-            { num: '5,000+', label: '활성 유저' },
-          ].map((s) => (
-            <div key={s.label}>
-              <p style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 800, color: '#6366f1', margin: '0 0 0.25rem 0' }}>{s.num}</p>
-              <p style={{ fontSize: '0.875rem', color: c.textSecondary, margin: 0 }}>{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ maxWidth: '1024px', margin: '0 auto', padding: isMobile ? '3rem 1rem' : '5rem 1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: isMobile ? '2rem' : '3rem' }}>
-          <p style={{ color: '#6366f1', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Features</p>
-          <h2 style={{ color: c.textPrimary, fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 800, margin: 0 }}>왜 Persona인가요?</h2>
-        </div>
+      <section style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '1rem 1rem 3rem' : '1rem 2rem 5rem' }}>
+        <h2 style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 900, letterSpacing: '-0.03em', color: c.textPrimary, margin: '0 0 1.5rem' }}>할 수 있는 것</h2>
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '1rem' }}>
           {FEATURES.map((f) => (
-            <div key={f.title} style={{ background: c.bgCard, borderRadius: '16px', padding: '1.5rem', border: `1px solid ${c.border}` }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: c.isDark ? 'rgba(99,102,241,0.15)' : '#eef2ff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.875rem' }}><f.icon size={20} strokeWidth={1.75} /></div>
-              <h3 style={{ color: c.textPrimary, fontSize: '1rem', fontWeight: 700, margin: '0 0 0.5rem 0' }}>{f.title}</h3>
-              <p style={{ color: c.textSecondary, fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
+            <div key={f.title} style={{ background: c.bgCard, borderRadius: 24, padding: '1.5rem' }}>
+              <div style={{ width: 42, height: 42, borderRadius: 14, background: c.bgSoft, color: c.textPrimary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><f.icon size={20} strokeWidth={1.8} /></div>
+              <h3 style={{ marginTop: '1rem', fontSize: '1.0625rem', fontWeight: 800, color: c.textPrimary }}>{f.title}</h3>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.9rem', lineHeight: 1.65, color: c.textSecondary }}>{f.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section style={{ background: c.bgSofter, padding: isMobile ? '3rem 1rem' : '5rem 1.5rem' }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: isMobile ? '2rem' : '3rem' }}>
-            <p style={{ color: '#6366f1', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>How it works</p>
-            <h2 style={{ color: c.textPrimary, fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 800, margin: 0 }}>3단계로 시작하세요</h2>
+      <section style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '0 1rem 3rem' : '0 2rem 5rem' }}>
+        <div style={{ background: c.bgHero, borderRadius: 32, padding: isMobile ? '2rem 1.25rem' : '3rem', color: '#fff', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.4fr', gap: '2rem', alignItems: 'center' }}>
+          <div>
+            <h2 style={{ fontSize: isMobile ? '1.5rem' : '2.25rem', fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.25 }}>세 단계면<br />대화를 시작해요</h2>
+            <button style={{ ...btnInk, marginTop: '1.5rem' }} onClick={() => navigate('/register')}>무료로 시작하기 <ArrowRight size={18} /></button>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {STEPS.map((step, i) => (
-              <div key={step.num} style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-                <div style={{ width: '48px', height: '48px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 800, fontSize: '0.875rem', flexShrink: 0, boxShadow: '0 4px 12px rgba(99,102,241,0.3)' }}>
-                  {step.num}
-                </div>
-                <div style={{ flex: 1, paddingTop: '0.25rem' }}>
-                  <h3 style={{ color: c.textPrimary, fontSize: '1.0625rem', fontWeight: 700, margin: '0 0 0.375rem 0' }}>{step.title}</h3>
-                  <p style={{ color: c.textSecondary, fontSize: '0.9375rem', lineHeight: 1.6, margin: 0 }}>{step.desc}</p>
-                </div>
-                {i < STEPS.length - 1 && (
-                  <div style={{ position: 'absolute', display: 'none' }} />
-                )}
-              </div>
+          <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
+            {STEPS.map((s) => (
+              <li key={s.num} style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '1rem 1.25rem', borderRadius: 20, background: 'rgba(255,255,255,0.08)' }}>
+                <b style={{ width: 36, height: 36, borderRadius: '50%', background: c.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{s.num}</b>
+                <span><strong style={{ display: 'block', fontSize: '1rem' }}>{s.title}</strong><span style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)' }}>{s.desc}</span></span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section style={{ maxWidth: '720px', margin: '0 auto', padding: isMobile ? '3rem 1rem' : '5rem 1.5rem', textAlign: 'center' }}>
-        <p style={{ color: '#6366f1', fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Pricing</p>
-        <h2 style={{ color: c.textPrimary, fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 800, marginBottom: '0.75rem' }}>무료로 시작, 필요할 때 업그레이드</h2>
-        <p style={{ color: c.textSecondary, fontSize: '0.9375rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-          Free 플랜으로 충분히 경험해보고, 더 필요하면 Pro로 업그레이드하세요.
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
-          {[
-            { name: 'Free', price: '무료', features: ['페르소나 3개', '일 50개 메시지', '기본 AI 모델'], highlight: false },
-            { name: 'Pro', price: '₩9,900/월', features: ['페르소나 무제한', '메시지 무제한', '고성능 AI 모델'], highlight: true },
-          ].map((p) => (
-            <div key={p.name} style={{ background: c.bgCard, borderRadius: '16px', padding: '1.5rem', border: p.highlight ? '2px solid #6366f1' : `1px solid ${c.border}`, textAlign: 'left' }}>
-              <p style={{ fontWeight: 700, color: p.highlight ? '#6366f1' : c.textPrimary, fontSize: '1rem', margin: '0 0 0.25rem 0' }}>{p.name}</p>
-              <p style={{ fontWeight: 800, color: c.textPrimary, fontSize: '1.5rem', margin: '0 0 1rem 0' }}>{p.price}</p>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                {p.features.map((f) => (
-                  <li key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', color: c.textSecondary }}>
-                    <Check size={16} color="#10b981" strokeWidth={2.5} style={{ flexShrink: 0 }} /> {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <button
-          onClick={() => navigate('/pricing')}
-          style={{ background: 'none', border: `1.5px solid ${c.borderStrong}`, borderRadius: '12px', padding: '0.75rem 2rem', color: c.textSecondary, fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}
-        >
-          전체 요금제 보기 <ArrowRight size={18} />
-        </button>
-      </section>
-
-      <section style={{ background: c.bgHero, padding: isMobile ? '3rem 1rem' : '5rem 1.5rem', textAlign: 'center' }}>
-        <h2 style={{ color: 'white', fontSize: isMobile ? '1.5rem' : '2.25rem', fontWeight: 800, marginBottom: '0.875rem', lineHeight: 1.25 }}>
-          지금 바로 나만의<br />AI 캐릭터를 만들어보세요
-        </h2>
-        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9375rem', marginBottom: '2rem' }}>무료로 시작할 수 있어요. 신용카드 필요 없음.</p>
-        <button
-          onClick={() => navigate('/register')}
-          style={{ background: 'white', color: '#6366f1', border: 'none', borderRadius: '14px', padding: isMobile ? '0.875rem 2rem' : '1rem 3rem', fontSize: isMobile ? '0.9375rem' : '1.0625rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}
-        >
-          무료로 시작하기 <ArrowRight size={18} />
-        </button>
-      </section>
-
-      <footer style={{ background: c.bgCard, borderTop: `1px solid ${c.border}`, padding: isMobile ? '1.5rem 1rem' : '2rem 1.5rem' }}>
-        <div style={{ maxWidth: '1024px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <div style={{ width: '28px', height: '28px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ color: 'white', fontWeight: 800, fontSize: '0.75rem' }}>P</span>
-            </div>
-            <span style={{ fontWeight: 700, color: c.textPrimary, fontSize: '0.9375rem' }}>Persona</span>
-          </div>
-          <p style={{ color: c.textMuted, fontSize: '0.8125rem', margin: 0 }}>© 2025 Persona. All rights reserved.</p>
-          <div style={{ display: 'flex', gap: '1.25rem' }}>
-            {['이용약관', '개인정보처리방침', '문의하기'].map((t) => (
-              <span key={t} style={{ color: c.textMuted, fontSize: '0.8125rem', cursor: 'pointer' }}>{t}</span>
-            ))}
-          </div>
+      <footer style={{ borderTop: `1px solid ${c.border}`, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <span style={{ fontWeight: 900, fontSize: '1.125rem', letterSpacing: '-0.04em', color: c.textPrimary }}>persona</span>
+          <span style={{ fontSize: '0.8125rem', color: c.textMuted }}>포트폴리오 프로젝트 · AI 답변은 Groq · Cerebras 모델이 만들어요</span>
         </div>
       </footer>
-
     </div>
   )
 }

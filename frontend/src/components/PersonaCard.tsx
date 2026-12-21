@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import PersonaAvatar from './PersonaAvatar'
 import { useThemeColors } from '../hooks/useThemeColors'
-import { ArrowRight, Heart } from 'lucide-react'
+import { Heart, MessageCircle } from 'lucide-react'
 
 export interface PersonaCardData {
   id: number
@@ -33,72 +33,60 @@ export default function PersonaCard({
       onMouseLeave={() => setHovered(false)}
       style={{
         background: c.bgCard,
-        borderRadius: '16px',
-        padding: '1.25rem',
-        border: hovered ? `1.5px solid ${c.borderHover}` : `1.5px solid ${c.border}`,
+        borderRadius: '24px',
+        padding: '0.75rem 0.75rem 1rem',
         boxShadow: hovered ? c.shadowHover : c.shadowCard,
         cursor: 'pointer',
-        transition: 'all 0.18s ease',
-        transform: hovered ? 'translateY(-2px)' : 'none',
+        transition: 'box-shadow 0.18s ease, transform 0.18s ease',
+        transform: hovered ? 'translateY(-3px)' : 'none',
         position: 'relative',
+        display: 'flex', flexDirection: 'column',
       }}
     >
-      <button
-        onClick={onToggleFavorite}
-        style={{
-          position: 'absolute', top: '0.75rem', right: '0.75rem',
-          background: 'none', border: 'none', cursor: 'pointer',
-          fontSize: '1rem', color: isFavorited ? '#ef4444' : c.textMuted,
-          padding: '0.25rem', lineHeight: 1, display: 'inline-flex',
-          transition: 'color 0.15s, transform 0.15s',
-          transform: isFavorited ? 'scale(1.2)' : 'scale(1)',
-        }}
-      >
-        <Heart size={18} fill={isFavorited ? 'currentColor' : 'none'} />
-      </button>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem', paddingRight: '1.5rem' }}>
-        <PersonaAvatar name={persona.name} avatarUrl={persona.avatar_url} size={42} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h3 style={{ fontWeight: 600, color: hovered ? '#6366f1' : c.textPrimary, fontSize: '0.9375rem', margin: '0 0 0.25rem 0', transition: 'color 0.18s' }}>
-            {persona.name}
-          </h3>
-          {persona.speech_style && (
-            <span style={{ fontSize: '0.6875rem', color: '#6366f1', background: c.isDark ? '#312e81' : '#eef2ff', padding: '0.125rem 0.5rem', borderRadius: '999px', fontWeight: 500 }}>
-              {persona.speech_style}
-            </span>
-          )}
-        </div>
+      {/* 캐릭터 얼굴이 카드의 주인공 */}
+      <div style={{ position: 'relative' }}>
+        <PersonaAvatar name={persona.name} avatarUrl={persona.avatar_url} size="100%" radius="18px" />
+        <button
+          onClick={onToggleFavorite}
+          aria-label={isFavorited ? '즐겨찾기 해제' : '즐겨찾기'}
+          style={{
+            position: 'absolute', top: '0.625rem', right: '0.625rem',
+            width: 34, height: 34, borderRadius: '50%', border: 'none', cursor: 'pointer',
+            background: 'rgba(255,255,255,0.85)', color: isFavorited ? '#ef4444' : '#55554f',
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          }}
+        >
+          <Heart size={17} fill={isFavorited ? 'currentColor' : 'none'} />
+        </button>
+        <span style={{
+          position: 'absolute', left: '0.625rem', bottom: '0.625rem',
+          padding: '0.25rem 0.5rem', borderRadius: '8px', background: 'rgba(20,20,20,0.7)', color: '#fff',
+          fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
+        }}>
+          <MessageCircle size={12} /> {persona.chat_count.toLocaleString()}
+        </span>
       </div>
 
-      <p style={{ fontSize: '0.875rem', color: c.textSecondary, lineHeight: 1.55, margin: '0 0 0.75rem 0', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-        {persona.personality}
-      </p>
-
-      {tags.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.75rem' }}>
+      <div style={{ padding: '0.875rem 0.375rem 0', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <h3 style={{ fontWeight: 800, color: c.textPrimary, fontSize: '1rem', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {persona.name}
+        </h3>
+        {persona.speech_style && (
+          <p style={{ fontSize: '0.8125rem', color: c.accent, margin: '0.25rem 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {persona.speech_style}
+          </p>
+        )}
+        <p style={{ fontSize: '0.8125rem', color: c.textSecondary, lineHeight: 1.55, margin: '0.5rem 0 0', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          {persona.personality}
+        </p>
+        <div style={{ marginTop: 'auto', paddingTop: '0.625rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
           {tags.slice(0, 3).map((tag) => (
-            <span key={tag} style={{ fontSize: '0.6875rem', color: c.textMuted, background: c.bgSoft, padding: '0.125rem 0.5rem', borderRadius: '999px' }}>
-              #{tag}
-            </span>
+            <span key={tag} style={{ fontSize: '0.75rem', color: c.textMuted }}>#{tag}</span>
           ))}
-        </div>
-      )}
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.125rem' }}>
-          <span style={{ fontSize: '0.75rem', color: c.textMuted }}>
-            대화 {persona.chat_count.toLocaleString()}회
-          </span>
           {persona.creator_nickname && (
-            <span style={{ fontSize: '0.6875rem', color: c.textMuted }}>
-              by {persona.creator_nickname}
-            </span>
+            <span style={{ fontSize: '0.75rem', color: c.textMuted, marginLeft: 'auto' }}>by {persona.creator_nickname}</span>
           )}
         </div>
-        <span style={{ fontSize: '0.8125rem', color: hovered ? '#6366f1' : c.textMuted, fontWeight: 600, transition: 'color 0.18s', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-          대화하기 <ArrowRight size={14} />
-        </span>
       </div>
     </div>
   )

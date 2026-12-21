@@ -152,7 +152,7 @@ export default function CreatePersonaPage() {
               <div style={{ flexShrink: 0 }}>
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  style={{ width: '88px', height: '88px', borderRadius: '18px', border: `2px dashed ${c.borderHover}`, overflow: 'hidden', cursor: 'pointer', background: c.isDark ? '#1e2d4a' : '#f8f9ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  style={{ width: '88px', height: '88px', borderRadius: '18px', border: `2px dashed ${c.borderHover}`, overflow: 'hidden', cursor: 'pointer', background: c.isDark ? '#1e2d4a' : '#f5f5f2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
                   {displayAvatar ? (
                     <img src={displayAvatar} alt="avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -172,7 +172,7 @@ export default function CreatePersonaPage() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem' }}>
                   {STYLES.map((s) => (
                     <button key={s.id} type="button" onClick={() => { setStyle(s.id); setAvatarFile(null); setAvatarPreview(null) }}
-                      style={{ padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', border: 'none', background: style === s.id && !avatarFile ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' : c.bgSoft, color: style === s.id && !avatarFile ? 'white' : c.textSecondary }}
+                      style={{ padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', border: 'none', background: style === s.id && !avatarFile ? '#2b4cff' : c.bgSoft, color: style === s.id && !avatarFile ? 'white' : c.textSecondary }}
                     >
                       {s.label}
                     </button>
@@ -180,7 +180,7 @@ export default function CreatePersonaPage() {
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
                   <button type="button" onClick={regenerate}
-                    style={{ fontSize: '0.75rem', color: '#6366f1', fontWeight: 600, background: c.isDark ? '#312e81' : '#eef2ff', border: 'none', borderRadius: '8px', padding: '0.375rem 0.75rem', cursor: 'pointer' }}
+                    style={{ fontSize: '0.75rem', color: '#2b4cff', fontWeight: 600, background: c.isDark ? '#1c2350' : '#edf0ff', border: 'none', borderRadius: '8px', padding: '0.375rem 0.75rem', cursor: 'pointer' }}
                   >
                     다시 생성
                   </button>
@@ -204,7 +204,7 @@ export default function CreatePersonaPage() {
                   disabled={isGenerating}
                   style={{
                     fontSize: '0.75rem', fontWeight: 600, padding: '0.3rem 0.75rem', borderRadius: '8px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer',
-                    background: isGenerating ? c.bgSoft : 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                    background: isGenerating ? c.bgSoft : '#2b4cff',
                     color: isGenerating ? c.textMuted : 'white',
                   }}
                 >
@@ -214,7 +214,7 @@ export default function CreatePersonaPage() {
               <input
                 type="text" name="name" value={form.name} onChange={handleChange}
                 placeholder="예: 민준" required style={inputStyle}
-                onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
                 onBlur={(e) => e.target.style.borderColor = c.borderStrong}
               />
               <p style={{ fontSize: '0.75rem', color: c.textMuted, marginTop: '0.375rem' }}>
@@ -228,7 +228,7 @@ export default function CreatePersonaPage() {
                 name="personality" value={form.personality} onChange={handleChange}
                 placeholder="예: 밝고 에너지 넘치는 20대. 항상 긍정적이고 친구들을 잘 챙김."
                 required rows={3} style={{ ...inputStyle, resize: 'none' }}
-                onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
                 onBlur={(e) => e.target.style.borderColor = c.borderStrong}
               />
             </div>
@@ -239,7 +239,7 @@ export default function CreatePersonaPage() {
                 name="background" value={form.background} onChange={handleChange}
                 placeholder="예: 서울 출신의 대학생. 커피를 좋아하고 음악을 즐겨 들음."
                 rows={3} style={{ ...inputStyle, resize: 'none' }}
-                onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
                 onBlur={(e) => e.target.style.borderColor = c.borderStrong}
               />
             </div>
@@ -249,7 +249,7 @@ export default function CreatePersonaPage() {
               <input
                 type="text" name="speech_style" value={form.speech_style} onChange={handleChange}
                 placeholder="예: 친근한 반말, 짧고 간결하게" style={inputStyle}
-                onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
                 onBlur={(e) => e.target.style.borderColor = c.borderStrong}
               />
             </div>
@@ -258,9 +258,9 @@ export default function CreatePersonaPage() {
               <label style={labelStyle}>태그 <span style={{ color: c.textMuted, fontWeight: 400 }}>선택 (최대 5개)</span></label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', padding: '0.625rem 0.875rem', border: `1.5px solid ${c.borderStrong}`, borderRadius: '12px', background: c.bgInput, minHeight: '46px', alignItems: 'center' }}>
                 {tags.map((tag) => (
-                  <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8125rem', background: c.isDark ? '#312e81' : '#eef2ff', color: '#6366f1', padding: '0.2rem 0.625rem', borderRadius: '999px', fontWeight: 600 }}>
+                  <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8125rem', background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', padding: '0.2rem 0.625rem', borderRadius: '999px', fontWeight: 600 }}>
                     #{tag}
-                    <button type="button" onClick={() => removeTag(tag)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6366f1', padding: 0, lineHeight: 1, fontSize: '0.875rem' }}>×</button>
+                    <button type="button" onClick={() => removeTag(tag)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2b4cff', padding: 0, lineHeight: 1, fontSize: '0.875rem' }}>×</button>
                   </span>
                 ))}
                 {tags.length < 5 && (
@@ -279,7 +279,7 @@ export default function CreatePersonaPage() {
               <input
                 type="checkbox" id="is_public" name="is_public"
                 checked={form.is_public} onChange={handleChange}
-                style={{ width: '16px', height: '16px', accentColor: '#6366f1', cursor: 'pointer' }}
+                style={{ width: '16px', height: '16px', accentColor: '#2b4cff', cursor: 'pointer' }}
               />
               <label htmlFor="is_public" style={{ fontSize: '0.875rem', color: c.textLabel, cursor: 'pointer', userSelect: 'none' }}>
                 마켓플레이스에 공개
@@ -300,7 +300,7 @@ export default function CreatePersonaPage() {
                 취소
               </button>
               <button type="submit" disabled={isLoading}
-                style={{ flex: 1, background: isLoading ? '#c7d2fe' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 700, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer', fontSize: '0.9375rem', boxShadow: isLoading ? 'none' : '0 4px 16px rgba(99,102,241,0.35)' }}
+                style={{ flex: 1, background: isLoading ? '#c3ccff' : '#2b4cff', color: 'white', fontWeight: 700, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer', fontSize: '0.9375rem', boxShadow: isLoading ? 'none' : '0 4px 16px rgba(43,76,255,0.35)' }}
               >
                 {isLoading ? '생성 중...' : '만들기'}
               </button>

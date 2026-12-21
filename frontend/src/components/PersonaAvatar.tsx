@@ -1,41 +1,32 @@
-const colors = [
-  ['#eef2ff', '#6366f1'],
-  ['#fdf2f8', '#ec4899'],
-  ['#f0fdf4', '#16a34a'],
-  ['#fff7ed', '#ea580c'],
-  ['#f0f9ff', '#0284c7'],
-  ['#fafaf9', '#78716c'],
-]
-
-function getColor(name: string) {
-  return colors[name.charCodeAt(0) % colors.length]
-}
+import { useEffect, useState } from 'react'
+import { avatarTone, cachedAvatar, generatedAvatar, resolveAvatarSrc } from './avatar'
 
 interface Props {
   name: string
   avatarUrl?: string | null
-  size?: number
+  size?: number | string
   radius?: string
 }
 
 export default function PersonaAvatar({ name, avatarUrl, size = 44, radius = '12px' }: Props) {
-  const [bg, fg] = getColor(name)
+  const uploaded = resolveAvatarSrc(avatarUrl)
+  const [generated, setGenerated] = useState<{ name: string; uri: string } | null>(null)
 
-  if (avatarUrl) {
+  useEffect(() => {
+    if (uploaded || cachedAvatar(name)) return
+    let alive = true
+    generatedAvatar(name).then((uri) => { if (alive) setGenerated({ name, uri }) }).catch(() => {})
+    return () => { alive = false }
+  }, [uploaded, name])
 
-    const src = avatarUrl.startsWith('http') ? avatarUrl : `${import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:8000'}${avatarUrl}`
-    return (
-      <img
-        src={src}
-        alt={name}
-        style={{ width: size, height: size, borderRadius: radius, objectFit: 'cover', flexShrink: 0 }}
-      />
-    )
+  const src = uploaded ?? cachedAvatar(name) ?? (generated?.name === name ? generated.uri : null)
+  const box: React.CSSProperties = {
+    // 숫자면 정사각형 크기 · '100%' 같은 문자열이면 부모 폭에 맞춘 정사각형
+    width: size, height: typeof size === 'number' ? size : 'auto', aspectRatio: '1 / 1',
+    borderRadius: radius, flexShrink: 0, display: 'block', objectFit: 'cover', background: avatarTone(name),
   }
 
-  return (
-    <div style={{ width: size, height: size, borderRadius: radius, background: `linear-gradient(135deg, ${bg}, ${bg})`, border: `1.5px solid ${fg}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-      <span style={{ color: fg, fontWeight: 700, fontSize: size * 0.4 }}>{name[0]}</span>
-    </div>
-  )
+  // 그림을 만드는 동안은 같은 톤의 빈 칸을 보여준다
+  if (!src) return <div role="img" aria-label={name} style={box} />
+  return <img src={src} alt={name} style={box} />
 }

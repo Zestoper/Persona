@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { useTheme } from '../context/ThemeContext'
 import { useThemeColors } from '../hooks/useThemeColors'
-import { Bot, Gem, Heart, LayoutGrid, LogIn, LogOut, MessageCircle, Moon, Settings, Store, Sun, User } from 'lucide-react'
+import { Bot, Heart, LayoutGrid, LogIn, LogOut, MessageCircle, Moon, Settings, Sparkles, Store, Sun, User } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export default function Navbar() {
@@ -39,12 +39,12 @@ export default function Navbar() {
     const active = prefix ? isActivePrefix(prefix) : isActive(path)
     return {
       fontSize: '0.9375rem',
-      color: active ? '#6366f1' : c.textLabel,
-      fontWeight: active ? 600 : 500,
+      color: active ? c.textPrimary : c.textMuted,
+      fontWeight: 700,
       textDecoration: 'none',
-      padding: '0.375rem 0.75rem',
-      borderRadius: '8px',
-      background: active ? (c.isDark ? 'rgba(99,102,241,0.12)' : 'rgba(99,102,241,0.08)') : 'transparent',
+      padding: '0.5rem 0.875rem',
+      borderRadius: '999px',
+      background: active ? c.bgCard : 'transparent',
       transition: 'background 0.15s',
     }
   }
@@ -55,22 +55,19 @@ export default function Navbar() {
         <div style={{ padding: isMobile ? '0 1rem' : '0 2rem', height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
 
           <Link to={user ? '/marketplace' : '/'} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', flexShrink: 0 }}>
-            <div style={{ width: '34px', height: '34px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(99,102,241,0.35)' }}>
-              <span style={{ color: 'white', fontWeight: 800, fontSize: '0.9375rem' }}>P</span>
-            </div>
-            <span style={{ fontWeight: 800, color: c.textPrimary, fontSize: '1.0625rem', letterSpacing: '-0.02em' }}>Persona</span>
+            <span style={{ fontWeight: 900, color: c.textPrimary, fontSize: '1.4rem', letterSpacing: '-0.04em' }}>persona</span>
           </Link>
 
           {!isMobile && (
             <>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.125rem', flex: 1, paddingLeft: '1.5rem' }}>
-                {user && <Link to="/marketplace" style={navLink('/marketplace')}>마켓</Link>}
+                <Link to="/meet" style={navLink('/meet')}>만나기</Link>
+                <Link to="/marketplace" style={navLink('/marketplace')}>탐색</Link>
                 <Link to="/collections" style={navLink('/collections', '/collections')}>컬렉션</Link>
                 {user && <Link to="/my" style={navLink('/my')}>내 페르소나</Link>}
                 {user && <Link to="/favorites" style={navLink('/favorites')}>즐겨찾기</Link>}
                 {user && <Link to="/conversations" style={navLink('/conversations')}>대화 목록</Link>}
-                <Link to="/pricing" style={navLink('/pricing')}>요금제</Link>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
@@ -82,7 +79,7 @@ export default function Navbar() {
                 {user ? (
                   <>
 
-                    <button onClick={() => navigate('/create')} style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontSize: '0.9375rem', fontWeight: 600, padding: '0.4375rem 1.125rem', borderRadius: '9px', border: 'none', cursor: 'pointer', boxShadow: '0 2px 8px rgba(99,102,241,0.3)', whiteSpace: 'nowrap' }}>
+                    <button onClick={() => navigate('/create')} style={{ background: c.textPrimary, color: c.bgPage, fontSize: '0.9375rem', fontWeight: 700, padding: '0.5rem 1.25rem', borderRadius: '999px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                       + 만들기
                     </button>
 
@@ -115,7 +112,7 @@ export default function Navbar() {
                 ) : (
                   <>
                     <Link to="/login" style={{ fontSize: '0.9375rem', color: c.textLabel, fontWeight: 500, textDecoration: 'none', padding: '0.4375rem 0.875rem' }}>로그인</Link>
-                    <Link to="/register" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontSize: '0.9375rem', fontWeight: 600, padding: '0.4375rem 1.125rem', borderRadius: '9px', textDecoration: 'none', boxShadow: '0 2px 8px rgba(99,102,241,0.3)' }}>시작하기</Link>
+                    <Link to="/register" style={{ background: c.textPrimary, color: c.bgPage, fontSize: '0.9375rem', fontWeight: 700, padding: '0.5rem 1.25rem', borderRadius: '999px', textDecoration: 'none' }}>시작하기</Link>
                   </>
                 )}
               </div>
@@ -128,7 +125,7 @@ export default function Navbar() {
                 {isDark ? <Sun size={16} /> : <Moon size={16} />}
               </button>
               {user && (
-                <button onClick={() => navigate('/create')} style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontSize: '1rem', fontWeight: 700, padding: '0.375rem 0.75rem', borderRadius: '9px', border: 'none', cursor: 'pointer', boxShadow: '0 2px 8px rgba(99,102,241,0.3)' }}>+</button>
+                <button onClick={() => navigate('/create')} style={{ background: '#2b4cff', color: 'white', fontSize: '1rem', fontWeight: 700, padding: '0.375rem 0.75rem', borderRadius: '9px', border: 'none', cursor: 'pointer', boxShadow: '0 2px 8px rgba(43,76,255,0.3)' }}>+</button>
               )}
               <button
                 onClick={() => setMenuOpen((o) => !o)}
@@ -167,12 +164,12 @@ export default function Navbar() {
                 </>
               )}
 
-              <MenuLink to="/marketplace" label="마켓플레이스" icon={Store} c={c} active={isActive('/marketplace')} />
+              <MenuLink to="/meet" label="만나기" icon={Sparkles} c={c} active={isActive('/meet')} />
+              <MenuLink to="/marketplace" label="탐색" icon={Store} c={c} active={isActive('/marketplace')} />
               <MenuLink to="/collections" label="컬렉션" icon={LayoutGrid} c={c} active={location.pathname.startsWith('/collections')} />
               {user && <MenuLink to="/my" label="내 페르소나" icon={Bot} c={c} active={isActive('/my')} />}
               {user && <MenuLink to="/favorites" label="즐겨찾기" icon={Heart} c={c} active={isActive('/favorites')} />}
               {user && <MenuLink to="/conversations" label="대화 목록" icon={MessageCircle} c={c} active={isActive('/conversations')} />}
-              <MenuLink to="/pricing" label="요금제" icon={Gem} c={c} active={isActive('/pricing')} />
 
               {user ? (
                 <>
@@ -192,7 +189,7 @@ export default function Navbar() {
                   <div style={{ height: '1px', background: c.border, margin: '0.25rem 0' }} />
                   <MenuLink to="/login" label="로그인" icon={LogIn} c={c} active={isActive('/login')} />
                   <div style={{ marginTop: '0.5rem' }}>
-                    <Link to="/register" style={{ display: 'block', textAlign: 'center', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 700, padding: '0.875rem', borderRadius: '12px', textDecoration: 'none', fontSize: '0.9375rem', boxShadow: '0 4px 12px rgba(99,102,241,0.3)' }}>
+                    <Link to="/register" style={{ display: 'block', textAlign: 'center', background: '#2b4cff', color: 'white', fontWeight: 700, padding: '0.875rem', borderRadius: '12px', textDecoration: 'none', fontSize: '0.9375rem', boxShadow: '0 4px 12px rgba(43,76,255,0.3)' }}>
                       무료로 시작하기
                     </Link>
                   </div>
@@ -222,7 +219,7 @@ function MenuLink({ to, label, icon: Icon, c, active }: { to: string; label: str
   return (
     <Link
       to={to}
-      style={{ padding: '0.75rem 0.875rem', borderRadius: '10px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.75rem', background: active ? (c.isDark ? '#312e81' : '#eef2ff') : 'transparent', color: active ? '#6366f1' : c.textLabel, fontWeight: active ? 600 : 500, fontSize: '0.9375rem' }}
+      style={{ padding: '0.75rem 0.875rem', borderRadius: '10px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.75rem', background: active ? (c.isDark ? '#1c2350' : '#edf0ff') : 'transparent', color: active ? '#2b4cff' : c.textLabel, fontWeight: active ? 600 : 500, fontSize: '0.9375rem' }}
     >
       <Icon size={16} /> {label}
     </Link>
