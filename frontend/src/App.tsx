@@ -17,7 +17,7 @@ import ProfilePage from './pages/ProfilePage'
 import PersonaDetailPage from './pages/PersonaDetailPage'
 import ConversationsPage from './pages/ConversationsPage'
 import AdminPage from './pages/AdminPage'
-import PricingPage from './pages/PricingPage'
+import MeetPage from './pages/MeetPage'
 import OAuthCallbackPage from './pages/OAuthCallbackPage'
 import FavoritesPage from './pages/FavoritesPage'
 import CollectionsPage from './pages/CollectionsPage'
@@ -27,7 +27,7 @@ import NotFoundPage from './pages/NotFoundPage'
 function HomeRoute() {
   const { user, isLoading } = useAuth()
   if (isLoading) return <LandingPage />
-  if (user) return <Navigate to="/marketplace" replace />
+  if (user) return <Navigate to="/meet" replace />
   return <LandingPage />
 }
 
@@ -35,9 +35,9 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth()
   if (isLoading) return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', gap: '0.5rem' }}>
-      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#6366f1', animation: 'dot-bounce 1.2s ease-in-out infinite' }} />
-      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#6366f1', animation: 'dot-bounce 1.2s ease-in-out 0.2s infinite' }} />
-      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#6366f1', animation: 'dot-bounce 1.2s ease-in-out 0.4s infinite' }} />
+      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2b4cff', animation: 'dot-bounce 1.2s ease-in-out infinite' }} />
+      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2b4cff', animation: 'dot-bounce 1.2s ease-in-out 0.2s infinite' }} />
+      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2b4cff', animation: 'dot-bounce 1.2s ease-in-out 0.4s infinite' }} />
     </div>
   )
   if (!user) return <Navigate to="/" replace />
@@ -55,6 +55,7 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomeRoute />} />
         <Route path="/marketplace" element={<MarketplacePage />} />
+        <Route path="/meet" element={<MeetPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -70,7 +71,6 @@ function AppRoutes() {
         <Route path="/collections/:collectionId" element={<CollectionDetailPage />} />
         <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
         <Route path="/admin" element={<PrivateRoute><AdminPage /></PrivateRoute>} />
-        <Route path="/pricing" element={<PricingPage />} />
         <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

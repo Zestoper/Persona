@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const colors: Record<ToastType, { bg: string; border: string; icon: LucideIcon; color: string }> = {
     success: { bg: '#f0fdf4', border: '#bbf7d0', icon: Check, color: '#16a34a' },
     error:   { bg: '#fef2f2', border: '#fecaca', icon: X, color: '#dc2626' },
-    info:    { bg: '#eef2ff', border: '#c7d2fe', icon: Info, color: '#6366f1' },
+    info:    { bg: '#edf0ff', border: '#c3ccff', icon: Info, color: '#2b4cff' },
   }
 
   return (

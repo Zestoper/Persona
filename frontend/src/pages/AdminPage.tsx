@@ -282,7 +282,7 @@ export default function AdminPage() {
     )}
     <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage, transition: 'background 0.2s ease' }}>
 
-      <div style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)', padding: isMobile ? '1.75rem 1rem' : '2rem 1.5rem' }}>
+      <div style={{ background: 'linear-gradient(135deg, #1c2350 0%, #1c2350 100%)', padding: isMobile ? '1.75rem 1rem' : '2rem 1.5rem' }}>
         <div style={{ maxWidth: '1024px', margin: '0 auto' }}>
           <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>Admin</p>
           <h1 style={{ color: 'white', fontSize: isMobile ? '1.375rem' : '1.625rem', fontWeight: 700, margin: 0 }}>관리자 페이지</h1>
@@ -298,7 +298,7 @@ export default function AdminPage() {
               onClick={() => setTab(t.key)}
               style={{
                 padding: '0.5rem 1.25rem', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '0.9375rem', fontWeight: 600,
-                background: tab === t.key ? 'linear-gradient(135deg, #4f46e5, #7c3aed)' : c.bgCard,
+                background: tab === t.key ? 'linear-gradient(135deg, #1f3be0, #1f3be0)' : c.bgCard,
                 color: tab === t.key ? 'white' : c.textSecondary,
                 boxShadow: tab === t.key ? '0 2px 8px rgba(79,70,229,0.3)' : 'none',
               }}
@@ -347,7 +347,7 @@ export default function AdminPage() {
                   onClick={() => setReportFilter(f.v)}
                   style={{
                     padding: '0.375rem 1rem', borderRadius: '999px', border: 'none', cursor: 'pointer', fontSize: '0.8125rem', fontWeight: 600,
-                    background: reportFilter === f.v ? 'linear-gradient(135deg, #4f46e5, #7c3aed)' : c.bgSoft,
+                    background: reportFilter === f.v ? 'linear-gradient(135deg, #1f3be0, #1f3be0)' : c.bgSoft,
                     color: reportFilter === f.v ? 'white' : c.textSecondary,
                   }}
                 >
@@ -382,7 +382,7 @@ export default function AdminPage() {
                             </p>
                           </div>
                           <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                            <button onClick={() => navigate(`/persona/${r.persona_id}`)} style={actionBtn('#4f46e5', '#ede9fe')}>보기</button>
+                            <button onClick={() => navigate(`/persona/${r.persona_id}`)} style={actionBtn('#1f3be0', '#edf0ff')}>보기</button>
                             {r.status === 'pending' && (
                               <>
                                 <button onClick={() => handleUpdateReport(r.id, 'resolved')} style={actionBtn('#059669', '#d1fae5')}>처리</button>
@@ -424,7 +424,7 @@ export default function AdminPage() {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
                         <span style={{ fontWeight: 600, color: c.textPrimary }}>{u.nickname}</span>
-                        {u.is_admin && <span style={{ background: '#ede9fe', color: '#7c3aed', fontSize: '0.6875rem', fontWeight: 600, padding: '0.125rem 0.5rem', borderRadius: '999px' }}>관리자</span>}
+                        {u.is_admin && <span style={{ background: '#edf0ff', color: '#1f3be0', fontSize: '0.6875rem', fontWeight: 600, padding: '0.125rem 0.5rem', borderRadius: '999px' }}>관리자</span>}
                         {!u.is_active && <span style={{ background: '#fee2e2', color: '#dc2626', fontSize: '0.6875rem', fontWeight: 600, padding: '0.125rem 0.5rem', borderRadius: '999px' }}>비활성</span>}
                       </div>
                       <p style={{ fontSize: '0.8125rem', color: c.textMuted, margin: 0 }}>{u.email} · 페르소나 {u.persona_count}개 · {new Date(u.created_at).toLocaleDateString('ko-KR')} 가입</p>
@@ -488,7 +488,7 @@ export default function AdminPage() {
                     <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
                       <button
                         onClick={() => navigate(`/persona/${p.id}`)}
-                        style={actionBtn('#4f46e5', '#ede9fe')}
+                        style={actionBtn('#1f3be0', '#edf0ff')}
                       >
                         보기
                       </button>
@@ -530,7 +530,7 @@ export default function AdminPage() {
                   placeholder="설명 (선택)"
                   style={{ flex: 2, minWidth: '200px', padding: '0.625rem 1rem', borderRadius: '10px', border: `1.5px solid ${c.borderStrong}`, background: c.bgInput, color: c.textPrimary, fontSize: '0.9375rem', outline: 'none', boxSizing: 'border-box' }}
                 />
-                <button onClick={handleCreateCollection} style={{ padding: '0.625rem 1.25rem', borderRadius: '10px', background: 'linear-gradient(135deg, #4f46e5, #7c3aed)', color: 'white', fontWeight: 700, fontSize: '0.9375rem', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                <button onClick={handleCreateCollection} style={{ padding: '0.625rem 1.25rem', borderRadius: '10px', background: 'linear-gradient(135deg, #1f3be0, #1f3be0)', color: 'white', fontWeight: 700, fontSize: '0.9375rem', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                   + 만들기
                 </button>
               </div>
@@ -550,11 +550,11 @@ export default function AdminPage() {
                     })
 
                     return (
-                      <div key={col.id} style={{ background: c.bgCard, borderRadius: '16px', border: `1px solid ${isExpanded ? '#6366f1' : c.border}`, overflow: 'hidden', transition: 'border-color 0.15s' }}>
+                      <div key={col.id} style={{ background: c.bgCard, borderRadius: '16px', border: `1px solid ${isExpanded ? '#2b4cff' : c.border}`, overflow: 'hidden', transition: 'border-color 0.15s' }}>
 
                         <div style={{ padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, minWidth: 0 }}>
-                            <Library size={22} strokeWidth={1.75} color="#6366f1" style={{ flexShrink: 0 }} />
+                            <Library size={22} strokeWidth={1.75} color="#2b4cff" style={{ flexShrink: 0 }} />
                             <div>
                               <span style={{ fontWeight: 700, color: c.textPrimary }}>{col.title}</span>
                               {col.description && <p style={{ fontSize: '0.8125rem', color: c.textMuted, margin: '0.125rem 0 0 0' }}>{col.description}</p>}
@@ -562,7 +562,7 @@ export default function AdminPage() {
                             <span style={{ fontSize: '0.75rem', color: c.textMuted, whiteSpace: 'nowrap' }}>페르소나 {col.persona_count}개</span>
                           </div>
                           <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                            <button onClick={() => handleExpandCollection(col.id)} style={actionBtn(isExpanded ? '#7c3aed' : '#4f46e5', isExpanded ? '#ede9fe' : '#eef2ff')}>
+                            <button onClick={() => handleExpandCollection(col.id)} style={actionBtn(isExpanded ? '#1f3be0' : '#1f3be0', isExpanded ? '#edf0ff' : '#edf0ff')}>
                               {isExpanded ? '닫기' : '페르소나 관리'}
                             </button>
                             <button onClick={() => handleDeleteCollection(col.id, col.title)} style={actionBtn('#dc2626', '#fee2e2')}>삭제</button>

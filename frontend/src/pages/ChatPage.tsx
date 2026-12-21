@@ -303,7 +303,7 @@ export default function ChatPage() {
             <div style={{ textAlign: 'center' }}>
               <p style={{ fontWeight: 700, color: c.textPrimary, fontSize: '1.125rem', margin: '0 0 0.375rem 0' }}>{personaName}</p>
               {personaSpeechStyle && (
-                <span style={{ background: c.isDark ? '#312e81' : '#eef2ff', color: '#6366f1', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500 }}>
+                <span style={{ background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500 }}>
                   {personaSpeechStyle}
                 </span>
               )}
@@ -337,9 +337,9 @@ export default function ChatPage() {
                       borderRadius: msg.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
                       fontSize: '0.9375rem',
                       lineHeight: 1.6,
-                      background: msg.role === 'user' ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' : c.bgCard,
+                      background: msg.role === 'user' ? '#2b4cff' : c.bgCard,
                       color: msg.role === 'user' ? 'white' : c.textPrimary,
-                      boxShadow: msg.role === 'user' ? '0 2px 8px rgba(99,102,241,0.25)' : c.shadowCard,
+                      boxShadow: msg.role === 'user' ? '0 2px 8px rgba(43,76,255,0.25)' : c.shadowCard,
                       border: msg.role === 'assistant' ? `1px solid ${c.border}` : 'none',
                       wordBreak: 'break-word',
                       cursor: msg.isStreaming ? 'default' : 'pointer',
@@ -380,7 +380,7 @@ export default function ChatPage() {
         <div style={{ position: 'absolute', bottom: isMobile ? '80px' : '90px', left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}>
           <button
             onClick={() => scrollToBottom(true)}
-            style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', border: 'none', borderRadius: '999px', padding: '0.5rem 1.25rem', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer', boxShadow: '0 4px 12px rgba(99,102,241,0.4)', display: 'flex', alignItems: 'center', gap: '0.375rem' }}
+            style={{ background: '#2b4cff', color: 'white', border: 'none', borderRadius: '999px', padding: '0.5rem 1.25rem', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer', boxShadow: '0 4px 12px rgba(43,76,255,0.4)', display: 'flex', alignItems: 'center', gap: '0.375rem' }}
           >
             <ArrowDown size={14} /> {newMsgCount > 0 ? `새 메시지 ${newMsgCount}개` : '아래로'}
           </button>
@@ -415,14 +415,14 @@ export default function ChatPage() {
               fontFamily: 'inherit',
               transition: 'border-color 0.15s',
             }}
-            onFocus={(e) => e.target.style.borderColor = '#6366f1'}
+            onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
             onBlur={(e) => e.target.style.borderColor = c.borderStrong}
           />
           <button
             onClick={sendMessage}
             disabled={!isConnected || isAiTyping || !input.trim()}
             style={{
-              background: (!isConnected || isAiTyping || !input.trim()) ? c.bgSoft : 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+              background: (!isConnected || isAiTyping || !input.trim()) ? c.bgSoft : '#2b4cff',
               color: (!isConnected || isAiTyping || !input.trim()) ? c.textMuted : 'white',
               border: 'none', borderRadius: '12px', padding: '0.75rem 1.25rem',
               fontSize: '0.9375rem', fontWeight: 600,

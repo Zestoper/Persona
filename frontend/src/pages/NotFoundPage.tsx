@@ -7,7 +7,7 @@ export default function NotFoundPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: c.bgPage, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center', transition: 'background 0.2s ease' }}>
-      <div style={{ width: '80px', height: '80px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem', boxShadow: '0 8px 24px rgba(99,102,241,0.3)' }}>
+      <div style={{ width: '80px', height: '80px', background: '#2b4cff', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem', boxShadow: '0 8px 24px rgba(43,76,255,0.3)' }}>
         <span style={{ color: 'white', fontWeight: 800, fontSize: '1.5rem' }}>P</span>
       </div>
 
@@ -26,7 +26,7 @@ export default function NotFoundPage() {
         </button>
         <button
           onClick={() => navigate('/')}
-          style={{ padding: '0.625rem 1.25rem', borderRadius: '12px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 600, fontSize: '0.9375rem', border: 'none', cursor: 'pointer', boxShadow: '0 4px 12px rgba(99,102,241,0.3)' }}
+          style={{ padding: '0.625rem 1.25rem', borderRadius: '12px', background: '#2b4cff', color: 'white', fontWeight: 600, fontSize: '0.9375rem', border: 'none', cursor: 'pointer', boxShadow: '0 4px 12px rgba(43,76,255,0.3)' }}
         >
           홈으로
         </button>

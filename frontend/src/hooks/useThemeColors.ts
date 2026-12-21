@@ -1,25 +1,30 @@
 import { useTheme } from '../context/ThemeContext'
 
+// 색 토큰: 밝은 모드는 오프화이트 + 잉크 · 어두운 모드는 따뜻한 검정 · 포인트는 ACCENT 하나
+export const ACCENT = '#2b4cff'
+export const ACCENT_HOVER = '#1f3be0'
+
 export function useThemeColors() {
   const { isDark } = useTheme()
   return {
     isDark,
-    bgPage:     isDark ? '#0f172a' : '#f8f9fc',
-    bgCard:     isDark ? '#1e293b' : 'white',
-    bgSoft:     isDark ? '#1e293b' : '#f3f4f6',
-    bgSofter:   isDark ? '#162032' : '#f8f9fc',
-    bgInput:    isDark ? '#1e293b' : 'white',
-    bgNavbar:   isDark ? '#0f172a' : 'white',
-    bgHero:     isDark ? 'linear-gradient(135deg, #3730a3 0%, #5b21b6 100%)' : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
-    textPrimary:   isDark ? '#f1f5f9' : '#111827',
-    textSecondary: isDark ? '#94a3b8' : '#6b7280',
-    textMuted:     isDark ? '#64748b' : '#9ca3af',
-    textLabel:     isDark ? '#cbd5e1' : '#374151',
-    border:        isDark ? '#334155' : '#f0f0f0',
-    borderStrong:  isDark ? '#475569' : '#e5e7eb',
-    borderNav:     isDark ? '#1e293b' : '#f0f0f0',
-    borderHover:   isDark ? '#6366f1' : '#c7d2fe',
-    shadowCard:    isDark ? '0 1px 3px rgba(0,0,0,0.3)' : '0 1px 3px rgba(0,0,0,0.04)',
-    shadowHover:   isDark ? '0 8px 24px rgba(0,0,0,0.4)' : '0 8px 24px rgba(99,102,241,0.10)',
+    accent: isDark ? '#6f86ff' : ACCENT,
+    bgPage:     isDark ? '#18171c' : '#f5f5f2',
+    bgCard:     isDark ? '#232229' : '#ffffff',
+    bgSoft:     isDark ? '#2a2830' : '#efefeb',
+    bgSofter:   isDark ? '#1d1c21' : '#f5f5f2',
+    bgInput:    isDark ? '#232229' : '#ffffff',
+    bgNavbar:   isDark ? '#18171c' : '#f5f5f2',
+    bgHero:     isDark ? '#232229' : '#141414',
+    textPrimary:   isDark ? '#f3f2f5' : '#141414',
+    textSecondary: isDark ? '#b9b6c0' : '#55554f',
+    textMuted:     isDark ? '#77737f' : '#9a9a95',
+    textLabel:     isDark ? '#d6d3dc' : '#33332f',
+    border:        isDark ? '#2f2d36' : '#ebebe6',
+    borderStrong:  isDark ? '#3a3842' : '#deded8',
+    borderNav:     isDark ? '#232229' : '#ebebe6',
+    borderHover:   isDark ? '#4d5fd9' : '#c3ccff',
+    shadowCard:    isDark ? '0 1px 3px rgba(0,0,0,0.3)' : '0 1px 2px rgba(20,20,20,0.04)',
+    shadowHover:   isDark ? '0 10px 28px rgba(0,0,0,0.45)' : '0 10px 28px rgba(20,20,20,0.08)',
   }
 }

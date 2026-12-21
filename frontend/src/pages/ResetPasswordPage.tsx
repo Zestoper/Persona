@@ -54,7 +54,7 @@ export default function ResetPasswordPage() {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', textAlign: 'center', color: '#ef4444', padding: '0.5rem 0 1rem' }}>
           <ShieldAlert size={36} strokeWidth={1.6} />
           <p style={{ color: c.textPrimary, fontSize: '0.9375rem' }}>링크가 만료됐거나 이미 사용됐어요.</p>
-          <Link to="/forgot-password" style={{ color: '#6366f1', fontWeight: 600, textDecoration: 'none', fontSize: '0.875rem' }}>비밀번호 찾기 다시 요청</Link>
+          <Link to="/forgot-password" style={{ color: '#2b4cff', fontWeight: 600, textDecoration: 'none', fontSize: '0.875rem' }}>비밀번호 찾기 다시 요청</Link>
         </div>
       )}
 
@@ -74,14 +74,14 @@ export default function ResetPasswordPage() {
             </div>
           )}
           <button type="submit" disabled={isLoading || mismatch || pw.length < 8}
-            style={{ width: '100%', background: isLoading || mismatch || pw.length < 8 ? '#c7d2fe' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 700, fontSize: '0.9375rem', padding: '0.875rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer' }}>
+            style={{ width: '100%', background: isLoading || mismatch || pw.length < 8 ? '#c3ccff' : '#2b4cff', color: 'white', fontWeight: 700, fontSize: '0.9375rem', padding: '0.875rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer' }}>
             {isLoading ? '바꾸는 중...' : '비밀번호 바꾸기'}
           </button>
         </form>
       )}
 
       <p style={{ textAlign: 'center', marginTop: '1.25rem' }}>
-        <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: '#6366f1', fontWeight: 600, textDecoration: 'none', fontSize: '0.875rem' }}>
+        <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: '#2b4cff', fontWeight: 600, textDecoration: 'none', fontSize: '0.875rem' }}>
           <ArrowLeft size={16} /> 로그인으로 돌아가기
         </Link>
       </p>

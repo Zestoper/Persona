@@ -111,15 +111,15 @@ function CollectionCard({
     >
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: c.isDark ? 'rgba(99,102,241,0.15)' : '#eef2ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
-          <Library size={22} color="#6366f1" strokeWidth={1.75} />
+        <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: c.isDark ? 'rgba(43,76,255,0.15)' : '#edf0ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
+          <Library size={22} color="#2b4cff" strokeWidth={1.75} />
         </div>
         <div>
           <h3 style={{ margin: 0, color: c.textPrimary, fontWeight: 700, fontSize: '1rem', lineHeight: 1.3 }}>
             {collection.title}
           </h3>
           {collection.is_featured && (
-            <span style={{ display: 'inline-block', marginTop: '0.25rem', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontSize: '0.6875rem', fontWeight: 600, padding: '0.125rem 0.5rem', borderRadius: '99px', letterSpacing: '0.02em' }}>
+            <span style={{ display: 'inline-block', marginTop: '0.25rem', background: '#2b4cff', color: 'white', fontSize: '0.6875rem', fontWeight: 600, padding: '0.125rem 0.5rem', borderRadius: '99px', letterSpacing: '0.02em' }}>
               FEATURED
             </span>
           )}

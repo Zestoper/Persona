@@ -39,7 +39,7 @@ export default function ConfirmModal({ message, subMessage, confirmLabel = 'í™•ì
           </button>
           <button
             onClick={onConfirm}
-            style={{ flex: 1, padding: '0.6875rem', borderRadius: '12px', border: 'none', background: danger ? '#ef4444' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 600, fontSize: '0.9375rem', cursor: 'pointer', boxShadow: danger ? '0 4px 12px rgba(239,68,68,0.3)' : '0 4px 12px rgba(99,102,241,0.3)' }}
+            style={{ flex: 1, padding: '0.6875rem', borderRadius: '12px', border: 'none', background: danger ? '#ef4444' : '#2b4cff', color: 'white', fontWeight: 600, fontSize: '0.9375rem', cursor: 'pointer', boxShadow: danger ? '0 4px 12px rgba(239,68,68,0.3)' : '0 4px 12px rgba(43,76,255,0.3)' }}
           >
             {confirmLabel}
           </button>

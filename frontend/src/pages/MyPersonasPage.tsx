@@ -65,7 +65,7 @@ export default function MyPersonasPage() {
           </div>
           <button
             onClick={() => navigate('/create')}
-            style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', border: 'none', borderRadius: '10px', padding: isMobile ? '0.5rem 0.875rem' : '0.5625rem 1.125rem', fontSize: isMobile ? '0.8125rem' : '0.875rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+            style={{ background: '#2b4cff', color: 'white', border: 'none', borderRadius: '10px', padding: isMobile ? '0.5rem 0.875rem' : '0.5625rem 1.125rem', fontSize: isMobile ? '0.8125rem' : '0.875rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
           >
             + 새로 만들기
           </button>
@@ -85,7 +85,7 @@ export default function MyPersonasPage() {
             <p style={{ color: c.textSecondary, marginBottom: '1.5rem' }}>아직 만든 페르소나가 없어요</p>
             <button
               onClick={() => navigate('/create')}
-              style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 2rem', fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer' }}
+              style={{ background: '#2b4cff', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 2rem', fontSize: '0.9375rem', fontWeight: 600, cursor: 'pointer' }}
             >
               첫 번째 만들기
             </button>
@@ -139,7 +139,7 @@ function PersonaRow({ persona, isMobile, c, onChat, onEdit, onDelete }: {
                 {persona.is_public ? '공개' : '비공개'}
               </span>
               {tags.slice(0, 2).map((tag) => (
-                <span key={tag} style={{ fontSize: '0.6875rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: c.isDark ? '#312e81' : '#eef2ff', color: '#6366f1', fontWeight: 500 }}>
+                <span key={tag} style={{ fontSize: '0.6875rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', fontWeight: 500 }}>
                   #{tag}
                 </span>
               ))}
@@ -164,7 +164,7 @@ function PersonaRow({ persona, isMobile, c, onChat, onEdit, onDelete }: {
             <span style={{ fontSize: '0.75rem', color: c.textMuted, marginRight: '0.25rem' }}>대화 {persona.chat_count}회</span>
           )}
           <button onClick={onChat}
-            style={{ fontSize: '0.8125rem', color: '#6366f1', fontWeight: 600, padding: '0.375rem 0.625rem', border: `1.5px solid ${c.isDark ? '#4338ca' : '#c7d2fe'}`, borderRadius: '8px', background: c.bgCard, cursor: 'pointer', whiteSpace: 'nowrap' }}
+            style={{ fontSize: '0.8125rem', color: '#2b4cff', fontWeight: 600, padding: '0.375rem 0.625rem', border: `1.5px solid ${c.isDark ? '#4338ca' : '#c3ccff'}`, borderRadius: '8px', background: c.bgCard, cursor: 'pointer', whiteSpace: 'nowrap' }}
           >
             대화
           </button>

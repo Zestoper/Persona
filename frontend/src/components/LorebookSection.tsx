@@ -75,18 +75,18 @@ export default function LorebookSection({ personaId }: { personaId: string }) {
       {entries.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.25rem' }}>
           {entries.map((e) => (
-            <div key={e.id} style={{ border: `1.5px solid ${editingId === e.id ? '#8b5cf6' : c.border}`, borderRadius: '12px', padding: '0.75rem 0.875rem', background: c.bgSoft }}>
+            <div key={e.id} style={{ border: `1.5px solid ${editingId === e.id ? '#2b4cff' : c.border}`, borderRadius: '12px', padding: '0.75rem 0.875rem', background: c.bgSoft }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <strong style={{ color: c.textPrimary, fontSize: '0.875rem', flex: 1 }}>
                   {e.title}
-                  {e.always_on && <span style={{ marginLeft: 6, fontSize: '0.6875rem', color: '#8b5cf6', fontWeight: 700 }}>항상</span>}
+                  {e.always_on && <span style={{ marginLeft: 6, fontSize: '0.6875rem', color: '#2b4cff', fontWeight: 700 }}>항상</span>}
                 </strong>
                 <button type="button" onClick={() => { setEditingId(e.id); setDraft({ title: e.title, keywords: e.keywords ?? '', content: e.content, always_on: e.always_on }) }}
-                  style={{ fontSize: '0.75rem', color: '#6366f1', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>수정</button>
+                  style={{ fontSize: '0.75rem', color: '#2b4cff', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>수정</button>
                 <button type="button" onClick={() => remove(e.id)}
                   style={{ fontSize: '0.75rem', color: c.textMuted, background: 'none', border: 'none', cursor: 'pointer' }}>삭제</button>
               </div>
-              {e.keywords && <p style={{ fontSize: '0.75rem', color: '#8b5cf6', margin: '0.25rem 0 0' }}>키워드: {e.keywords}</p>}
+              {e.keywords && <p style={{ fontSize: '0.75rem', color: '#2b4cff', margin: '0.25rem 0 0' }}>키워드: {e.keywords}</p>}
               <p style={{ fontSize: '0.8125rem', color: c.textSecondary, margin: '0.25rem 0 0', whiteSpace: 'pre-wrap', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{e.content}</p>
             </div>
           ))}
@@ -118,7 +118,7 @@ export default function LorebookSection({ personaId }: { personaId: string }) {
               style={{ flex: 1, border: `1.5px solid ${c.borderStrong}`, color: c.textLabel, fontWeight: 600, padding: '0.625rem', borderRadius: '10px', background: c.bgCard, cursor: 'pointer' }}>취소</button>
           )}
           <button type="button" onClick={save} disabled={saving}
-            style={{ flex: 2, background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white', fontWeight: 700, padding: '0.625rem', borderRadius: '10px', border: 'none', cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.6 : 1 }}>
+            style={{ flex: 2, background: '#2b4cff', color: 'white', fontWeight: 700, padding: '0.625rem', borderRadius: '10px', border: 'none', cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.6 : 1 }}>
             {saving ? '저장 중...' : editingId ? '수정 저장' : '설정 추가'}
           </button>
         </div>
@@ -136,7 +136,7 @@ export default function LorebookSection({ personaId }: { personaId: string }) {
           {previewResult && (
             <p style={{ fontSize: '0.8125rem', color: c.textSecondary, margin: '0.625rem 0 0' }}>
               {previewResult.length
-                ? <>AI에게 함께 전달될 설정: {previewResult.map((e) => <b key={e.id} style={{ color: '#8b5cf6', marginRight: 6 }}>{e.title}</b>)}</>
+                ? <>AI에게 함께 전달될 설정: {previewResult.map((e) => <b key={e.id} style={{ color: '#2b4cff', marginRight: 6 }}>{e.title}</b>)}</>
                 : '이 메시지에는 함께 전달되는 설정이 없어요'}
             </p>
           )}
