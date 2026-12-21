@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Heart, MessageCircle, SearchX } from 'lucide-react'
 import api from '../api/client'
@@ -47,16 +47,69 @@ export default function MeetPage() {
     setIdx((i) => (i + d + count) % count)
   }, [count])
 
+  // ── 넘기기 인터랙션 ──
+  // 끌면 카드가 손가락을 따라 기울고 · 기준 거리(또는 빠르게 튕김)를 넘기면 화면 밖으로 날아간 뒤 다음 카드가 들어온다
+  // 왼쪽으로 넘기면 다음 · 오른쪽으로 넘기면 이전
+  const [dx, setDx] = useState(0)
+  const [dragging, setDragging] = useState(false)
+  const [leaving, setLeaving] = useState<0 | 1 | -1>(0)   // 날아가는 방향 (-1 왼쪽 · 1 오른쪽)
+  const drag = useRef({ on: false, startX: 0, lastX: 0, lastT: 0, v: 0, moved: false })
+  const SWIPE_DIST = 110
+  const SWIPE_SPEED = 0.6   // px/ms
+
+  const flip = useCallback((d: number) => {
+    if (count < 2 || leaving) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) { setDx(0); go(d); return }
+    setLeaving(d === 1 ? -1 : 1)
+    window.setTimeout(() => {
+      go(d)
+      setLeaving(0)
+      setDx(0)
+    }, 260)
+  }, [count, leaving, go])
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (leaving || count < 2) return
+    drag.current = { on: true, startX: e.clientX, lastX: e.clientX, lastT: e.timeStamp, v: 0, moved: false }
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d.on) return
+    const nx = e.clientX - d.startX
+    if (!d.moved && Math.abs(nx) > 6) {
+      d.moved = true
+      setDragging(true)
+      // 실제로 끌기 시작했을 때만 포인터를 카드에 묶는다 (그냥 누르면 프로필로 가는 클릭이 그대로 동작)
+      ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    }
+    const dt = e.timeStamp - d.lastT
+    if (dt > 0) d.v = (e.clientX - d.lastX) / dt
+    d.lastX = e.clientX
+    d.lastT = e.timeStamp
+    if (d.moved) setDx(nx)
+  }
+  const onPointerUp = () => {
+    const d = drag.current
+    if (!d.on) return
+    d.on = false
+    setDragging(false)
+    if (!d.moved) return
+    if (dx < -SWIPE_DIST || d.v < -SWIPE_SPEED) flip(1)
+    else if (dx > SWIPE_DIST || d.v > SWIPE_SPEED) flip(-1)
+    else setDx(0)   // 기준을 못 넘으면 제자리로
+  }
+
   // 키보드 좌우 화살표로도 넘긴다
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return
-      if (e.key === 'ArrowLeft') go(-1)
-      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'ArrowLeft') flip(-1)
+      if (e.key === 'ArrowRight') flip(1)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go])
+  }, [flip])
 
   const cur = list && count > 0 ? list[idx % count] : null
   const prev = list && count > 2 ? list[(idx - 1 + count) % count] : null
@@ -93,7 +146,7 @@ export default function MeetPage() {
 
   const side = (p: Persona | null, dir: 'l' | 'r') => p && !isMobile && (
     <button
-      onClick={() => go(dir === 'l' ? -1 : 1)}
+      onClick={() => flip(dir === 'l' ? -1 : 1)}
       aria-label={`${p.name} 보기`}
       style={{
         width: 300, borderRadius: 30, overflow: 'hidden', background: c.bgCard, border: 'none', cursor: 'pointer', padding: 0,
@@ -142,11 +195,44 @@ export default function MeetPage() {
         <>
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '1.5rem' }}>
             {side(prev, 'l')}
-            <article style={{ width: cardW, borderRadius: 34, overflow: 'hidden', background: c.bgCard, position: 'relative', zIndex: 2, boxShadow: c.isDark ? '0 30px 80px rgba(0,0,0,0.5)' : '0 30px 80px rgba(20,20,20,0.14)' }}>
-              <button onClick={() => navigate(`/persona/${cur.id}`)} aria-label={`${cur.name} 프로필 보기`} style={{ display: 'block', width: '100%', border: 'none', padding: 0, cursor: 'pointer', background: 'none' }}>
+            <article
+              key={cur.id}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              onDragStart={(e) => e.preventDefault()}
+              style={{
+                width: cardW, borderRadius: 34, overflow: 'hidden', background: c.bgCard, position: 'relative', zIndex: 2,
+                boxShadow: c.isDark ? '0 30px 80px rgba(0,0,0,0.5)' : '0 30px 80px rgba(20,20,20,0.14)',
+                touchAction: 'pan-y', userSelect: 'none', cursor: dragging ? 'grabbing' : 'grab',
+                transform: leaving
+                  ? `translateX(${leaving * 130}%) rotate(${leaving * 18}deg)`
+                  : `translateX(${dx}px) rotate(${dx * 0.05}deg)`,
+                opacity: leaving ? 0 : 1,
+                transition: dragging ? 'none' : leaving ? 'transform 0.26s ease-in, opacity 0.26s ease-in' : 'transform 0.25s cubic-bezier(.2,.8,.3,1.2)',
+                animation: 'meet-card-in 0.32s cubic-bezier(.2,.8,.3,1)',
+              }}
+            >
+              {/* 끄는 방향 안내 */}
+              {dx !== 0 && !leaving && (
+                <span style={{
+                  position: 'absolute', top: 18, [dx < 0 ? 'right' : 'left']: 18, zIndex: 1,
+                  padding: '0.35rem 0.8rem', borderRadius: 14, background: c.accent, color: '#fff', fontSize: '0.8125rem', fontWeight: 800,
+                  opacity: Math.min(1, Math.abs(dx) / SWIPE_DIST),
+                }}>
+                  {dx < 0 ? '다음 캐릭터' : '이전 캐릭터'}
+                </span>
+              )}
+              <button
+                onClick={(e) => {
+                  // 끌다가 놓은 경우는 프로필로 가지 않는다
+                  if (drag.current.moved) { e.preventDefault(); drag.current.moved = false; return }
+                  navigate(`/persona/${cur.id}`)
+                }} aria-label={`${cur.name} 프로필 보기`} style={{ display: 'block', width: '100%', border: 'none', padding: 0, cursor: 'pointer', background: 'none' }}>
                 <PersonaAvatar name={cur.name} avatarUrl={cur.avatar_url} size="100%" radius="0" />
               </button>
-              <span style={{ position: 'absolute', left: 18, top: 18, padding: '0.35rem 0.75rem', borderRadius: 14, background: 'rgba(20,20,20,0.7)', color: '#fff', fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ position: 'absolute', left: 18, top: 18, opacity: dx === 0 ? 1 : 0, transition: 'opacity 0.15s', padding: '0.35rem 0.75rem', borderRadius: 14, background: 'rgba(20,20,20,0.7)', color: '#fff', fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <MessageCircle size={13} /> 대화 {cur.chat_count.toLocaleString()}회
               </span>
               <div style={{ padding: '1.25rem 1.5rem 3.25rem' }}>
@@ -163,7 +249,7 @@ export default function MeetPage() {
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.875rem', marginTop: '-30px', position: 'relative', zIndex: 3 }}>
-            <button style={roundBtn} onClick={() => go(-1)} aria-label="이전 캐릭터" disabled={count < 2}><ArrowLeft size={22} /></button>
+            <button style={roundBtn} onClick={() => flip(-1)} aria-label="이전 캐릭터" disabled={count < 2}><ArrowLeft size={22} /></button>
             <button
               onClick={() => startChat(cur)}
               style={{ ...roundBtn, width: 'auto', padding: '0 1.75rem', borderRadius: 30, background: c.accent, color: '#fff', fontWeight: 800, fontSize: '1.0625rem', gap: 8 }}
@@ -173,11 +259,15 @@ export default function MeetPage() {
             <button style={{ ...roundBtn, color: favoritedIds.has(cur.id) ? '#ef4444' : c.textPrimary }} onClick={() => toggleFavorite(cur)} aria-label="즐겨찾기">
               <Heart size={22} fill={favoritedIds.has(cur.id) ? 'currentColor' : 'none'} />
             </button>
-            <button style={roundBtn} onClick={() => go(1)} aria-label="다음 캐릭터" disabled={count < 2}><ArrowRight size={22} /></button>
+            <button style={roundBtn} onClick={() => flip(1)} aria-label="다음 캐릭터" disabled={count < 2}><ArrowRight size={22} /></button>
           </div>
           <p style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.8125rem', color: c.textMuted }}>
-            {idx % count + 1} / {count} · 좌우 화살표로 넘겨보세요
+            {idx % count + 1} / {count} · 카드를 좌우로 끌거나 화살표로 넘겨보세요
           </p>
+          <style>{`
+            @keyframes meet-card-in { from { transform: scale(0.92); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+            @media (prefers-reduced-motion: reduce) { article { animation: none !important; transition: none !important } }
+          `}</style>
         </>
       )}
     </div>
