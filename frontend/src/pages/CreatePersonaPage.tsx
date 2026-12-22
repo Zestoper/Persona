@@ -2,6 +2,9 @@ import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../api/client'
 import { useThemeColors } from '../hooks/useThemeColors'
+import { useIsMobile } from '../hooks/useIsMobile'
+import PersonaPreviewCard from '../components/PersonaPreviewCard'
+import { ImagePlus, RefreshCw, Wand2, X } from 'lucide-react'
 import { useToast } from '../context/ToastContext'
 
 const STYLES = [
@@ -21,6 +24,7 @@ function dicebearUrl(style: string, seed: string) {
 export default function CreatePersonaPage() {
   const navigate = useNavigate()
   const c = useThemeColors()
+  const isMobile = useIsMobile()
   const { showToast } = useToast()
 
   const [form, setForm] = useState({
@@ -127,40 +131,46 @@ export default function CreatePersonaPage() {
   }
 
   const inputStyle: React.CSSProperties = {
-    width: '100%', padding: '0.75rem 1rem', border: `1.5px solid ${c.borderStrong}`,
-    borderRadius: '12px', fontSize: '0.9375rem', outline: 'none',
-    boxSizing: 'border-box', fontFamily: 'inherit', color: c.textPrimary, background: c.bgInput,
+    width: '100%', padding: '0.8rem 1rem', border: '1.5px solid transparent',
+    borderRadius: '14px', fontSize: '0.9375rem', outline: 'none', backgroundColor: c.bgSoft,
+    boxSizing: 'border-box', fontFamily: 'inherit', color: c.textPrimary,
   }
 
   const labelStyle: React.CSSProperties = {
-    display: 'block', fontSize: '0.8125rem', fontWeight: 600, color: c.textLabel, marginBottom: '0.5rem',
+    display: 'block', fontSize: '0.875rem', fontWeight: 800, color: c.textPrimary, marginBottom: '0.5rem',
   }
 
   return (
-    <div style={{ minHeight: 'calc(100vh - 56px)', background: c.bgPage, padding: '2rem 1.5rem', transition: 'background 0.2s ease' }}>
-      <div style={{ maxWidth: '580px', margin: '0 auto' }}>
+    <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage, padding: isMobile ? '1.25rem 1rem 3rem' : '2rem 2rem 4rem' }}>
+      <div style={{ maxWidth: '1080px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '360px 1fr', gap: isMobile ? '1.5rem' : '2.5rem', alignItems: 'start' }}>
+        {!isMobile && (
+          <aside style={{ position: 'sticky', top: '88px' }}>
+            <PersonaPreviewCard name={form.name} avatarSrc={displayAvatar} speechStyle={form.speech_style} personality={form.personality} tags={tags} isPublic={form.is_public} />
+          </aside>
+        )}
+        <div style={{ minWidth: 0 }}>
 
         <div style={{ marginBottom: '1.5rem' }}>
-          <h1 style={{ fontSize: '1.375rem', fontWeight: 700, color: c.textPrimary, margin: 0 }}>페르소나 만들기</h1>
+          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.875rem', fontWeight: 900, letterSpacing: '-0.03em', color: c.textPrimary, margin: 0 }}>캐릭터 만들기</h1>
           <p style={{ color: c.textMuted, fontSize: '0.875rem', marginTop: '0.375rem' }}>캐릭터 정보를 입력하면 AI 설정이 자동으로 생성돼요</p>
         </div>
 
-        <div style={{ background: c.bgCard, borderRadius: '20px', border: `1.5px solid ${c.border}`, padding: '2rem', boxShadow: '0 4px 16px rgba(0,0,0,0.05)', transition: 'background 0.2s ease' }}>
+        <div style={{ background: c.bgCard, borderRadius: '28px', padding: isMobile ? '1.25rem' : '2rem' }}>
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
             <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
               <div style={{ flexShrink: 0 }}>
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  style={{ width: '88px', height: '88px', borderRadius: '18px', border: `2px dashed ${c.borderHover}`, overflow: 'hidden', cursor: 'pointer', background: c.isDark ? '#1e2d4a' : '#f5f5f2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  style={{ width: '88px', height: '88px', borderRadius: '22px', border: `2px dashed ${c.borderStrong}`, overflow: 'hidden', cursor: 'pointer', background: c.bgSoft, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
                   {displayAvatar ? (
                     <img src={displayAvatar} alt="avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
-                    <span style={{ color: c.borderHover, fontSize: '1.5rem' }}>+</span>
+                    <ImagePlus size={22} color={c.textMuted} />
                   )}
                 </div>
-                <p style={{ fontSize: '0.6875rem', color: c.textMuted, textAlign: 'center', marginTop: '0.375rem' }}>클릭해서 교체</p>
+                <p style={{ fontSize: '0.6875rem', color: c.textMuted, textAlign: 'center', marginTop: '0.375rem' }}>눌러서 업로드</p>
                 <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
               </div>
 
@@ -172,7 +182,7 @@ export default function CreatePersonaPage() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem' }}>
                   {STYLES.map((s) => (
                     <button key={s.id} type="button" onClick={() => { setStyle(s.id); setAvatarFile(null); setAvatarPreview(null) }}
-                      style={{ padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', border: 'none', background: style === s.id && !avatarFile ? '#2b4cff' : c.bgSoft, color: style === s.id && !avatarFile ? 'white' : c.textSecondary }}
+                      style={{ padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', border: 'none', background: style === s.id && !avatarFile ? c.textPrimary : c.bgSoft, color: style === s.id && !avatarFile ? c.bgPage : c.textSecondary }}
                     >
                       {s.label}
                     </button>
@@ -180,9 +190,9 @@ export default function CreatePersonaPage() {
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
                   <button type="button" onClick={regenerate}
-                    style={{ fontSize: '0.75rem', color: '#2b4cff', fontWeight: 600, background: c.isDark ? '#1c2350' : '#edf0ff', border: 'none', borderRadius: '8px', padding: '0.375rem 0.75rem', cursor: 'pointer' }}
+                    style={{ fontSize: '0.75rem', color: c.textPrimary, fontWeight: 700, background: c.bgSoft, border: 'none', borderRadius: '999px', padding: '0.4rem 0.8rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                   >
-                    다시 생성
+                    <RefreshCw size={12} /> 다시 생성
                   </button>
                   {avatarFile && (
                     <button type="button" onClick={() => { setAvatarFile(null); setAvatarPreview(null) }}
@@ -203,19 +213,19 @@ export default function CreatePersonaPage() {
                   onClick={handleAiGenerate}
                   disabled={isGenerating}
                   style={{
-                    fontSize: '0.75rem', fontWeight: 600, padding: '0.3rem 0.75rem', borderRadius: '8px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer',
-                    background: isGenerating ? c.bgSoft : '#2b4cff',
+                    fontSize: '0.8125rem', fontWeight: 700, padding: '0.4rem 0.9rem', borderRadius: '999px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5,
+                    background: isGenerating ? c.bgSoft : c.accent,
                     color: isGenerating ? c.textMuted : 'white',
                   }}
                 >
-                  {isGenerating ? 'AI 생성 중...' : 'AI로 채우기'}
+                  {isGenerating ? 'AI가 채우는 중...' : <><Wand2 size={14} /> AI로 채우기</>}
                 </button>
               </div>
               <input
                 type="text" name="name" value={form.name} onChange={handleChange}
                 placeholder="예: 민준" required style={inputStyle}
-                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
-                onBlur={(e) => e.target.style.borderColor = c.borderStrong}
+                onFocus={(e) => e.target.style.borderColor = c.accent}
+                onBlur={(e) => e.target.style.borderColor = 'transparent'}
               />
               <p style={{ fontSize: '0.75rem', color: c.textMuted, marginTop: '0.375rem' }}>
                 이름 입력 후 "AI로 채우기"를 누르면 성격/배경/말투가 자동 생성돼요
@@ -228,8 +238,8 @@ export default function CreatePersonaPage() {
                 name="personality" value={form.personality} onChange={handleChange}
                 placeholder="예: 밝고 에너지 넘치는 20대. 항상 긍정적이고 친구들을 잘 챙김."
                 required rows={3} style={{ ...inputStyle, resize: 'none' }}
-                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
-                onBlur={(e) => e.target.style.borderColor = c.borderStrong}
+                onFocus={(e) => e.target.style.borderColor = c.accent}
+                onBlur={(e) => e.target.style.borderColor = 'transparent'}
               />
             </div>
 
@@ -239,8 +249,8 @@ export default function CreatePersonaPage() {
                 name="background" value={form.background} onChange={handleChange}
                 placeholder="예: 서울 출신의 대학생. 커피를 좋아하고 음악을 즐겨 들음."
                 rows={3} style={{ ...inputStyle, resize: 'none' }}
-                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
-                onBlur={(e) => e.target.style.borderColor = c.borderStrong}
+                onFocus={(e) => e.target.style.borderColor = c.accent}
+                onBlur={(e) => e.target.style.borderColor = 'transparent'}
               />
             </div>
 
@@ -249,18 +259,18 @@ export default function CreatePersonaPage() {
               <input
                 type="text" name="speech_style" value={form.speech_style} onChange={handleChange}
                 placeholder="예: 친근한 반말, 짧고 간결하게" style={inputStyle}
-                onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
-                onBlur={(e) => e.target.style.borderColor = c.borderStrong}
+                onFocus={(e) => e.target.style.borderColor = c.accent}
+                onBlur={(e) => e.target.style.borderColor = 'transparent'}
               />
             </div>
 
             <div>
               <label style={labelStyle}>태그 <span style={{ color: c.textMuted, fontWeight: 400 }}>선택 (최대 5개)</span></label>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', padding: '0.625rem 0.875rem', border: `1.5px solid ${c.borderStrong}`, borderRadius: '12px', background: c.bgInput, minHeight: '46px', alignItems: 'center' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', padding: '0.625rem 0.875rem', border: 'none', borderRadius: '14px', background: c.bgSoft, minHeight: '48px', alignItems: 'center' }}>
                 {tags.map((tag) => (
-                  <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8125rem', background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', padding: '0.2rem 0.625rem', borderRadius: '999px', fontWeight: 600 }}>
+                  <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8125rem', background: c.bgCard, color: c.textPrimary, padding: '0.2rem 0.625rem', borderRadius: '999px', fontWeight: 600 }}>
                     #{tag}
-                    <button type="button" onClick={() => removeTag(tag)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2b4cff', padding: 0, lineHeight: 1, fontSize: '0.875rem' }}>×</button>
+                    <button type="button" onClick={() => removeTag(tag)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: c.textMuted, padding: 0, lineHeight: 1, display: 'inline-flex' }}><X size={13} /></button>
                   </span>
                 ))}
                 {tags.length < 5 && (
@@ -275,15 +285,15 @@ export default function CreatePersonaPage() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', background: c.bgSofter, borderRadius: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.95rem 1.1rem', background: c.bgSoft, borderRadius: '14px' }}>
               <input
                 type="checkbox" id="is_public" name="is_public"
                 checked={form.is_public} onChange={handleChange}
-                style={{ width: '16px', height: '16px', accentColor: '#2b4cff', cursor: 'pointer' }}
+                style={{ width: '16px', height: '16px', accentColor: c.accent, cursor: 'pointer' }}
               />
               <label htmlFor="is_public" style={{ fontSize: '0.875rem', color: c.textLabel, cursor: 'pointer', userSelect: 'none' }}>
-                마켓플레이스에 공개
-                <span style={{ color: c.textMuted, marginLeft: '0.375rem', fontSize: '0.8125rem' }}>— 다른 사람도 대화 가능</span>
+                공개하기
+                <span style={{ color: c.textMuted, marginLeft: '0.375rem', fontSize: '0.8125rem' }}>다른 사람도 만나기 · 탐색에서 대화할 수 있어요</span>
               </label>
             </div>
 
@@ -295,17 +305,18 @@ export default function CreatePersonaPage() {
 
             <div style={{ display: 'flex', gap: '0.75rem', paddingTop: '0.25rem' }}>
               <button type="button" onClick={() => navigate(-1)}
-                style={{ flex: 1, border: `1.5px solid ${c.borderStrong}`, color: c.textLabel, fontWeight: 600, padding: '0.75rem', borderRadius: '12px', background: c.bgCard, cursor: 'pointer', fontSize: '0.9375rem' }}
+                style={{ flex: 1, border: 'none', color: c.textPrimary, fontWeight: 700, height: 52, borderRadius: '26px', background: c.bgSoft, cursor: 'pointer', fontSize: '0.9375rem' }}
               >
                 취소
               </button>
               <button type="submit" disabled={isLoading}
-                style={{ flex: 1, background: isLoading ? '#c3ccff' : '#2b4cff', color: 'white', fontWeight: 700, padding: '0.75rem', borderRadius: '12px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer', fontSize: '0.9375rem', boxShadow: isLoading ? 'none' : '0 4px 16px rgba(43,76,255,0.35)' }}
+                style={{ flex: 2, background: isLoading ? c.borderHover : c.accent, color: 'white', fontWeight: 800, height: 52, borderRadius: '26px', border: 'none', cursor: isLoading ? 'not-allowed' : 'pointer', fontSize: '1rem' }}
               >
                 {isLoading ? '생성 중...' : '만들기'}
               </button>
             </div>
           </form>
+        </div>
         </div>
       </div>
     </div>

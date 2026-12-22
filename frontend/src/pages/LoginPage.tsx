@@ -57,10 +57,7 @@ export default function LoginPage() {
       <div style={{ width: '100%', maxWidth: '420px' }}>
 
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px', background: '#2b4cff', borderRadius: '16px', marginBottom: '1rem', boxShadow: '0 8px 24px rgba(43,76,255,0.35)' }}>
-            <span style={{ color: 'white', fontWeight: 800, fontSize: '1.125rem', letterSpacing: '-0.03em' }}>P</span>
-          </div>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: c.textPrimary, marginBottom: '0.25rem' }}>Persona</h1>
+          <h1 style={{ fontSize: '2.25rem', fontWeight: 900, letterSpacing: '-0.05em', color: c.textPrimary, margin: '0 0 0.375rem' }}>persona</h1>
           <p style={{ fontSize: '0.875rem', color: c.textSecondary }}>나만의 AI 캐릭터를 만들어보세요</p>
         </div>
 

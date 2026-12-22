@@ -7,9 +7,6 @@ export default function NotFoundPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: c.bgPage, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center', transition: 'background 0.2s ease' }}>
-      <div style={{ width: '80px', height: '80px', background: '#2b4cff', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem', boxShadow: '0 8px 24px rgba(43,76,255,0.3)' }}>
-        <span style={{ color: 'white', fontWeight: 800, fontSize: '1.5rem' }}>P</span>
-      </div>
 
       <p style={{ fontSize: '5rem', fontWeight: 800, color: c.isDark ? '#374151' : '#e5e7eb', lineHeight: 1, marginBottom: '1rem' }}>404</p>
       <h1 style={{ fontSize: '1.25rem', fontWeight: 700, color: c.textPrimary, marginBottom: '0.5rem' }}>페이지를 찾을 수 없어요</h1>
