@@ -4,6 +4,11 @@
 ## 시연 영상
 https://github.com/user-attachments/assets/b0226802-2a45-4306-920b-298deb094659
 
+### 화면 미리보기
+![Persona 화면 미리보기](docs/demo.gif)
+
+> 만나기에서 카드를 끌어 넘기고 탐색에서 캐릭터 둘러보기 · 배포된 실제 사이트에서 녹화
+
 **서비스**: https://persona.junyoungp.dev
 > 백엔드는 Render 무료 플랜이라 처음 접속 시 서버가 깨어나는 데 최대 1분 정도 걸립니다.
 
@@ -15,9 +20,9 @@ https://github.com/user-attachments/assets/b0226802-2a45-4306-920b-298deb094659
 |---|---|
 | ![랜딩 페이지](docs/screenshots/landing.png) | ![마켓플레이스](docs/screenshots/marketplace.png) |
 
-| 로그인 | 요금제 |
-|---|---|
-| ![로그인](docs/screenshots/login.png) | ![요금제](docs/screenshots/pricing.png) |
+| 로그인 |
+|---|
+| ![로그인](docs/screenshots/login.png) |
 
 | 모바일 |
 |---|
