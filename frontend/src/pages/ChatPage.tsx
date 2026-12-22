@@ -7,7 +7,7 @@ import { useThemeColors } from '../hooks/useThemeColors'
 import { useAuth } from '../context/AuthContext'
 import api from '../api/client'
 import ConfirmModal from '../components/ConfirmModal'
-import { ArrowDown, ArrowLeft } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, RotateCcw } from 'lucide-react'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -234,6 +234,9 @@ export default function ChatPage() {
     return d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
   }
 
+  const canSend = isConnected && !isAiTyping && !!input.trim()
+  const column: React.CSSProperties = { width: '100%', maxWidth: '760px', margin: '0 auto' }
+
   return (
     <>
     {showClearConfirm && (
@@ -246,108 +249,108 @@ export default function ChatPage() {
         onCancel={() => setShowClearConfirm(false)}
       />
     )}
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)', background: c.bgPage, transition: 'background 0.2s ease' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)', background: c.bgPage, position: 'relative' }}>
 
-      <div style={{ background: c.bgCard, borderBottom: `1px solid ${c.border}`, padding: '0 1.25rem', height: '56px', display: 'flex', alignItems: 'center', gap: '0.875rem', flexShrink: 0 }}>
-        <button
-          onClick={() => navigate(-1)}
-          style={{ background: 'none', border: 'none', color: c.textMuted, cursor: 'pointer', fontSize: '1.125rem', padding: '0.25rem', lineHeight: 1, display: 'inline-flex' }}
-          aria-label="뒤로"
-        >
-          <ArrowLeft size={20} />
-        </button>
-
-        <button
-          onClick={() => navigate(`/persona/${personaId}`)}
-          style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', background: 'none', border: 'none', cursor: 'pointer', padding: 0, flex: 1, textAlign: 'left' }}
-        >
-          <PersonaAvatar name={personaName || '?'} avatarUrl={personaAvatar} size={34} radius="10px" />
-          <div>
-            <p style={{ fontWeight: 600, color: c.textPrimary, fontSize: '0.9375rem', margin: 0, lineHeight: 1.3 }}>{personaName || '연결 중...'}</p>
-            <p style={{ fontSize: '0.6875rem', color: isConnected ? '#10b981' : c.textMuted, margin: 0, lineHeight: 1 }}>
-              {isConnected ? (personaSpeechStyle || '온라인') : '연결 중...'}
-            </p>
-          </div>
-        </button>
-        <button
-          onClick={() => setShowClearConfirm(true)}
-          style={{ fontSize: '0.75rem', color: c.textMuted, background: 'none', border: `1px solid ${c.borderStrong}`, borderRadius: '8px', padding: '0.3rem 0.75rem', cursor: 'pointer', flexShrink: 0 }}
-        >
-          초기화
-        </button>
+      {/* 상단: 캐릭터 얼굴 · 이름 · 말투 */}
+      <div style={{ flexShrink: 0, borderBottom: `1px solid ${c.border}` }}>
+        <div style={{ ...column, maxWidth: '900px', height: '68px', padding: isMobile ? '0 0.75rem' : '0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <button
+            onClick={() => navigate(-1)}
+            aria-label="뒤로"
+            style={{ width: 38, height: 38, borderRadius: '50%', border: 'none', background: c.bgCard, color: c.textPrimary, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <button
+            onClick={() => navigate(`/persona/${personaId}`)}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'none', border: 'none', cursor: 'pointer', padding: 0, flex: 1, minWidth: 0, textAlign: 'left' }}
+          >
+            <PersonaAvatar name={personaName || '?'} avatarUrl={personaAvatar} size={42} radius="50%" />
+            <span style={{ minWidth: 0 }}>
+              <strong style={{ display: 'block', fontWeight: 800, color: c.textPrimary, fontSize: '1rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{personaName || '연결 중...'}</strong>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.75rem', color: c.textMuted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <i style={{ width: 7, height: 7, borderRadius: '50%', background: isConnected ? '#10b981' : c.borderStrong, flexShrink: 0 }} />
+                {isConnected ? (personaSpeechStyle || '대화 가능') : '연결 중...'}
+              </span>
+            </span>
+          </button>
+          <button
+            onClick={() => setShowClearConfirm(true)}
+            style={{ fontSize: '0.8125rem', fontWeight: 600, color: c.textSecondary, background: c.bgCard, border: 'none', borderRadius: '999px', padding: '0.5rem 0.9rem', cursor: 'pointer', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+          >
+            <RotateCcw size={14} /> 초기화
+          </button>
+        </div>
       </div>
 
       {isDisconnected && (
-        <div style={{ background: '#fef3c7', borderBottom: '1px solid #fde68a', padding: '0.625rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexShrink: 0 }}>
-          <span style={{ fontSize: '0.875rem', color: '#92400e', fontWeight: 500 }}>
-            연결이 끊어졌어요 — 3초 후 자동 재연결
-          </span>
-          <button
-            onClick={() => { if (reconnectTimerRef.current) clearTimeout(reconnectTimerRef.current); setIsDisconnected(false); setReconnectKey((k) => k + 1) }}
-            style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#92400e', background: 'rgba(0,0,0,0.08)', border: 'none', borderRadius: '8px', padding: '0.3rem 0.75rem', cursor: 'pointer' }}
-          >
-            다시 연결
-          </button>
+        <div style={{ background: '#fef3c7', padding: '0.625rem 1.25rem', flexShrink: 0 }}>
+          <div style={{ ...column, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+            <span style={{ fontSize: '0.875rem', color: '#92400e', fontWeight: 500 }}>연결이 끊어졌어요 · 3초 후 자동으로 다시 연결해요</span>
+            <button
+              onClick={() => { if (reconnectTimerRef.current) clearTimeout(reconnectTimerRef.current); setIsDisconnected(false); setReconnectKey((k) => k + 1) }}
+              style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#92400e', background: 'rgba(0,0,0,0.08)', border: 'none', borderRadius: '999px', padding: '0.3rem 0.8rem', cursor: 'pointer' }}
+            >
+              다시 연결
+            </button>
+          </div>
         </div>
       )}
 
-      <div
-        ref={scrollAreaRef}
-        onScroll={handleScroll}
-        style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '1rem 0.875rem' : '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
-      >
+      <div ref={scrollAreaRef} onScroll={handleScroll} style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '1rem 0.875rem 1.5rem' : '1.5rem 1.25rem 2rem' }}>
+        <div style={{ ...column, display: 'flex', flexDirection: 'column', gap: '0.625rem', minHeight: '100%' }}>
 
-        {messages.length === 0 && isConnected && personaName && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, padding: '2rem 1rem', gap: '1rem' }}>
-            <PersonaAvatar name={personaName} avatarUrl={personaAvatar} size={72} radius="20px" />
-            <div style={{ textAlign: 'center' }}>
-              <p style={{ fontWeight: 700, color: c.textPrimary, fontSize: '1.125rem', margin: '0 0 0.375rem 0' }}>{personaName}</p>
+          {/* 첫 메시지 전: 캐릭터 프로필을 크게 */}
+          {messages.length === 0 && isConnected && personaName && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, padding: '1.5rem 0.5rem', textAlign: 'center' }}>
+              <PersonaAvatar name={personaName} avatarUrl={personaAvatar} size={isMobile ? 132 : 168} radius="36px" />
+              <h1 style={{ marginTop: '1.25rem', fontWeight: 900, color: c.textPrimary, fontSize: isMobile ? '1.5rem' : '1.875rem', letterSpacing: '-0.03em' }}>{personaName}</h1>
               {personaSpeechStyle && (
-                <span style={{ background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500 }}>
-                  {personaSpeechStyle}
+                <span style={{ marginTop: '0.75rem', padding: '0.55rem 0.95rem', borderRadius: '18px 18px 18px 4px', background: c.bgCard, color: c.textPrimary, fontSize: '0.875rem' }}>
+                  말투 · {personaSpeechStyle}
                 </span>
               )}
-            </div>
-            {personaPersonality && (
-              <div style={{ background: c.bgCard, border: `1px solid ${c.border}`, borderRadius: '16px', padding: '1rem 1.25rem', maxWidth: '320px', textAlign: 'center' }}>
-                <p style={{ color: c.textSecondary, fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                  {personaPersonality.length > 100 ? personaPersonality.slice(0, 100) + '...' : personaPersonality}
+              {personaPersonality && (
+                <p style={{ marginTop: '1rem', maxWidth: 460, color: c.textSecondary, fontSize: '0.9375rem', lineHeight: 1.75 }}>
+                  {personaPersonality.length > 140 ? personaPersonality.slice(0, 140) + '...' : personaPersonality}
                 </p>
-              </div>
-            )}
-            <p style={{ color: c.textMuted, fontSize: '0.875rem', margin: 0 }}>메시지를 보내보세요</p>
-          </div>
-        )}
+              )}
+              <p style={{ marginTop: '1.25rem', color: c.textMuted, fontSize: '0.8125rem' }}>첫 메시지를 보내면 대화가 시작돼요</p>
+            </div>
+          )}
 
-        {messages.map((msg, i) => {
-          const showTime = i === messages.length - 1 || messages[i + 1]?.role !== msg.role
-          return (
-            <div key={i}>
-              <div style={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', alignItems: 'flex-end', gap: '0.5rem' }}>
-                {msg.role === 'assistant' && (
-                  <PersonaAvatar name={personaName || '?'} avatarUrl={personaAvatar} size={28} radius="8px" />
+          {messages.map((msg, i) => {
+            const isUser = msg.role === 'user'
+            const lastOfGroup = i === messages.length - 1 || messages[i + 1]?.role !== msg.role
+            const firstOfGroup = i === 0 || messages[i - 1]?.role !== msg.role
+            return (
+              <div key={i} style={{ display: 'flex', justifyContent: isUser ? 'flex-end' : 'flex-start', alignItems: 'flex-start', gap: '0.625rem', marginTop: firstOfGroup && i > 0 ? '0.5rem' : 0 }}>
+                {!isUser && (
+                  <span style={{ width: 36, flexShrink: 0 }}>
+                    {firstOfGroup && <PersonaAvatar name={personaName || '?'} avatarUrl={personaAvatar} size={36} radius="50%" />}
+                  </span>
                 )}
-
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: msg.role === 'user' ? 'flex-end' : 'flex-start', gap: '0.125rem', maxWidth: isMobile ? '85%' : '70%' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: isUser ? 'flex-end' : 'flex-start', gap: '0.25rem', maxWidth: isMobile ? '80%' : '72%' }}>
+                  {!isUser && firstOfGroup && (
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: c.textSecondary, padding: '0 0.25rem' }}>{personaName}</span>
+                  )}
                   <div
                     onClick={() => !msg.isStreaming && copyMessage(msg.content)}
                     title="클릭하면 복사"
                     style={{
-                      padding: '0.625rem 0.9375rem',
-                      borderRadius: msg.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+                      padding: '0.7rem 1rem',
+                      borderRadius: isUser ? '20px 20px 6px 20px' : '6px 20px 20px 20px',
                       fontSize: '0.9375rem',
-                      lineHeight: 1.6,
-                      background: msg.role === 'user' ? '#2b4cff' : c.bgCard,
-                      color: msg.role === 'user' ? 'white' : c.textPrimary,
-                      boxShadow: msg.role === 'user' ? '0 2px 8px rgba(43,76,255,0.25)' : c.shadowCard,
-                      border: msg.role === 'assistant' ? `1px solid ${c.border}` : 'none',
+                      lineHeight: 1.65,
+                      background: isUser ? c.accent : c.bgCard,
+                      color: isUser ? '#fff' : c.textPrimary,
                       wordBreak: 'break-word',
                       cursor: msg.isStreaming ? 'default' : 'pointer',
                       whiteSpace: 'pre-wrap',
                     }}
                   >
                     {msg.isStreaming && msg.content === '' ? (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 0' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 0' }}>
                         {[0, 1, 2].map((j) => (
                           <span key={j} style={{ width: '7px', height: '7px', borderRadius: '50%', background: c.textMuted, display: 'inline-block', animation: 'typingBounce 1.2s ease infinite', animationDelay: `${j * 0.2}s` }} />
                         ))}
@@ -361,77 +364,64 @@ export default function ChatPage() {
                       </>
                     )}
                   </div>
-
-                  {showTime && msg.created_at && !msg.isStreaming && (
-                    <span style={{ fontSize: '0.6875rem', color: c.textMuted, padding: '0 0.25rem' }}>
-                      {formatTime(msg.created_at)}
-                    </span>
+                  {lastOfGroup && msg.created_at && !msg.isStreaming && (
+                    <span style={{ fontSize: '0.6875rem', color: c.textMuted, padding: '0 0.25rem' }}>{formatTime(msg.created_at)}</span>
                   )}
                 </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
 
-        <div ref={bottomRef} />
+          <div ref={bottomRef} />
+        </div>
       </div>
 
       {showScrollBtn && (
-        <div style={{ position: 'absolute', bottom: isMobile ? '80px' : '90px', left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}>
+        <div style={{ position: 'absolute', bottom: isMobile ? '92px' : '104px', left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}>
           <button
             onClick={() => scrollToBottom(true)}
-            style={{ background: '#2b4cff', color: 'white', border: 'none', borderRadius: '999px', padding: '0.5rem 1.25rem', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer', boxShadow: '0 4px 12px rgba(43,76,255,0.4)', display: 'flex', alignItems: 'center', gap: '0.375rem' }}
+            style={{ background: c.textPrimary, color: c.bgPage, border: 'none', borderRadius: '999px', padding: '0.5rem 1.1rem', fontSize: '0.8125rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 6px 18px rgba(0,0,0,0.18)', display: 'flex', alignItems: 'center', gap: '0.375rem' }}
           >
             <ArrowDown size={14} /> {newMsgCount > 0 ? `새 메시지 ${newMsgCount}개` : '아래로'}
           </button>
         </div>
       )}
 
-      <div style={{ background: c.bgCard, borderTop: `1px solid ${c.border}`, padding: isMobile ? '0.75rem 0.875rem' : '0.875rem 1.25rem', flexShrink: 0 }}>
-        <div style={{ display: 'flex', gap: '0.625rem', alignItems: 'flex-end' }}>
+      {/* 입력: 떠 있는 둥근 입력창 */}
+      <div style={{ flexShrink: 0, padding: isMobile ? '0.5rem 0.75rem 0.875rem' : '0.75rem 1.25rem 1.25rem' }}>
+        <div style={{
+          ...column, display: 'flex', gap: '0.5rem', alignItems: 'flex-end',
+          background: c.bgCard, borderRadius: '26px', padding: '0.4rem 0.4rem 0.4rem 1.1rem',
+          boxShadow: c.isDark ? '0 10px 30px rgba(0,0,0,0.35)' : '0 10px 30px rgba(20,20,20,0.08)',
+        }}>
           <textarea
             ref={inputRef}
             value={input}
             onChange={handleInput}
             onKeyDown={handleKeyDown}
-            placeholder={isAiTyping ? '답변 중...' : '메시지 입력 (Shift+Enter 줄바꿈)'}
+            placeholder={isAiTyping ? `${personaName || '캐릭터'}가 답하는 중...` : `${personaName || '캐릭터'}에게 메시지 보내기${isMobile ? '' : ' (Shift+Enter 줄바꿈)'}`}
             disabled={!isConnected || isAiTyping}
             rows={1}
             onCompositionStart={() => { isComposingRef.current = true }}
             onCompositionEnd={() => { isComposingRef.current = false }}
             style={{
-              flex: 1,
-              padding: '0.75rem 1rem',
-              border: `1.5px solid ${c.borderStrong}`,
-              borderRadius: '12px',
-              fontSize: '0.9375rem',
-              outline: 'none',
-              background: (!isConnected || isAiTyping) ? c.bgSoft : c.bgInput,
-              color: (!isConnected || isAiTyping) ? c.textMuted : c.textPrimary,
-              resize: 'none',
-              lineHeight: 1.5,
-              maxHeight: '120px',
-              overflowY: 'auto',
-              fontFamily: 'inherit',
-              transition: 'border-color 0.15s',
+              flex: 1, padding: '0.7rem 0', border: 'none', outline: 'none', background: 'transparent',
+              fontSize: '0.9375rem', color: (!isConnected || isAiTyping) ? c.textMuted : c.textPrimary,
+              resize: 'none', lineHeight: 1.5, maxHeight: '120px', overflowY: 'auto', fontFamily: 'inherit',
             }}
-            onFocus={(e) => e.target.style.borderColor = '#2b4cff'}
-            onBlur={(e) => e.target.style.borderColor = c.borderStrong}
           />
           <button
             onClick={sendMessage}
-            disabled={!isConnected || isAiTyping || !input.trim()}
+            disabled={!canSend}
+            aria-label="보내기"
             style={{
-              background: (!isConnected || isAiTyping || !input.trim()) ? c.bgSoft : '#2b4cff',
-              color: (!isConnected || isAiTyping || !input.trim()) ? c.textMuted : 'white',
-              border: 'none', borderRadius: '12px', padding: '0.75rem 1.25rem',
-              fontSize: '0.9375rem', fontWeight: 600,
-              cursor: (!isConnected || isAiTyping || !input.trim()) ? 'not-allowed' : 'pointer',
-              flexShrink: 0, transition: 'all 0.15s',
-              alignSelf: 'flex-end',
+              width: 44, height: 44, borderRadius: '50%', border: 'none', flexShrink: 0,
+              background: canSend ? c.accent : c.bgSoft, color: canSend ? '#fff' : c.textMuted,
+              cursor: canSend ? 'pointer' : 'not-allowed', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              transition: 'background 0.15s',
             }}
           >
-            전송
+            <ArrowUp size={20} />
           </button>
         </div>
       </div>

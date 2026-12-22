@@ -7,7 +7,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useToast } from '../context/ToastContext'
 import PersonaAvatar from '../components/PersonaAvatar'
 import { SkeletonCard } from '../components/Skeleton'
-import { ArrowLeft, Copy, Heart } from 'lucide-react'
+import { ArrowLeft, Copy, Flag, Heart, MessageCircle, Pencil } from 'lucide-react'
 
 interface Persona {
   id: number
@@ -112,8 +112,7 @@ export default function PersonaDetailPage() {
   if (isLoading) {
     return (
       <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage, padding: isMobile ? '1.25rem 1rem' : '2rem 1.5rem' }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <SkeletonCard c={c} />
+        <div style={{ maxWidth: isMobile ? '420px' : '400px', margin: '0 auto' }}>
           <SkeletonCard c={c} />
         </div>
       </div>
@@ -127,110 +126,97 @@ export default function PersonaDetailPage() {
   const canFork = user && persona.is_public && !isOwner
   const canReport = user && !isOwner
 
+  const softBtn: React.CSSProperties = {
+    height: 50, padding: '0 1.1rem', borderRadius: 25, border: 'none', background: c.bgSoft, color: c.textPrimary,
+    cursor: 'pointer', fontSize: '0.9375rem', fontWeight: 700, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+  }
+
   return (
-    <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage, transition: 'background 0.2s ease' }}>
+    <div style={{ minHeight: 'calc(100vh - 64px)', background: c.bgPage }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: isMobile ? '1rem 1rem 3rem' : '1.75rem 2rem 4rem' }}>
+        <button
+          onClick={() => navigate(-1)}
+          style={{ background: c.bgCard, border: 'none', color: c.textPrimary, borderRadius: '999px', padding: '0.5rem 1rem', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+        >
+          <ArrowLeft size={15} /> 뒤로
+        </button>
 
-      <div style={{ background: '#2b4cff', padding: isMobile ? '2rem 1rem' : '2.5rem 1.5rem' }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-          <button
-            onClick={() => navigate(-1)}
-            style={{ background: 'rgba(255,255,255,0.15)', border: 'none', color: 'white', borderRadius: '8px', padding: '0.375rem 0.875rem', fontSize: '0.8125rem', cursor: 'pointer', marginBottom: '1.25rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
-          >
-            <ArrowLeft size={14} /> 뒤로
-          </button>
-          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-            <PersonaAvatar name={persona.name} avatarUrl={persona.avatar_url} size={isMobile ? 72 : 90} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.375rem' }}>
-                <h1 style={{ color: 'white', fontSize: isMobile ? '1.375rem' : '1.75rem', fontWeight: 700, margin: 0 }}>{persona.name}</h1>
-                {!persona.is_public && (
-                  <span style={{ background: 'rgba(255,255,255,0.2)', color: 'white', fontSize: '0.6875rem', padding: '0.125rem 0.5rem', borderRadius: '999px', fontWeight: 600 }}>비공개</span>
-                )}
-              </div>
-              {persona.speech_style && (
-                <span style={{ background: 'rgba(255,255,255,0.2)', color: 'white', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500, display: 'inline-block', marginBottom: '0.5rem' }}>
-                  {persona.speech_style}
-                </span>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '400px 1fr', gap: isMobile ? '1.25rem' : '2.5rem', marginTop: '1.25rem', alignItems: 'start' }}>
+          {/* 왼쪽: 캐릭터 얼굴 */}
+          <div style={{ background: c.bgCard, borderRadius: 32, padding: '1rem', position: isMobile ? 'static' : 'sticky', top: '88px' }}>
+            <PersonaAvatar name={persona.name} avatarUrl={persona.avatar_url} size="100%" radius="24px" />
+          </div>
+
+          {/* 오른쪽: 소개 · 버튼 · 성격 · 배경 */}
+          <div style={{ minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <h1 style={{ color: c.textPrimary, fontSize: isMobile ? '1.875rem' : '2.5rem', fontWeight: 900, letterSpacing: '-0.04em', margin: 0 }}>{persona.name}</h1>
+              {!persona.is_public && (
+                <span style={{ background: c.bgSoft, color: c.textSecondary, fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '999px', fontWeight: 700 }}>비공개</span>
               )}
-              <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.8125rem', margin: 0 }}>
-                대화 {persona.chat_count.toLocaleString()}회
-                {persona.creator_nickname && (
-                  <span style={{ marginLeft: '0.75rem' }}>· by {persona.creator_nickname}</span>
-                )}
-              </p>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ maxWidth: '720px', margin: '0 auto', padding: isMobile ? '1.25rem 1rem' : '2rem 1.5rem' }}>
-
-        {tags.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', marginBottom: '1.5rem' }}>
-            {tags.map((tag) => (
-              <span key={tag} style={{ background: c.isDark ? '#1c2350' : '#edf0ff', color: '#2b4cff', fontSize: '0.8125rem', padding: '0.25rem 0.75rem', borderRadius: '999px', fontWeight: 500 }}>
-                #{tag}
+            {persona.speech_style && (
+              <span style={{ display: 'inline-block', marginTop: '0.875rem', padding: '0.625rem 1rem', borderRadius: '18px 18px 18px 4px', background: c.bgCard, color: c.textPrimary, fontSize: '0.9375rem' }}>
+                말투 · {persona.speech_style}
               </span>
-            ))}
+            )}
+            <p style={{ color: c.textMuted, fontSize: '0.875rem', margin: '0.875rem 0 0' }}>
+              대화 {persona.chat_count.toLocaleString()}회{persona.creator_nickname ? ` · by ${persona.creator_nickname}` : ''}
+            </p>
+            {tags.length > 0 && (
+              <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem', color: c.textSecondary, display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
+                {tags.map((tag) => <span key={tag}>#{tag}</span>)}
+              </p>
+            )}
+
+            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
+              <button
+                onClick={handleChat}
+                style={{ ...softBtn, padding: '0 1.6rem', background: c.accent, color: '#fff', fontSize: '1rem', fontWeight: 800, flex: isMobile ? '1 1 100%' : '0 0 auto', justifyContent: 'center' }}
+              >
+                <MessageCircle size={18} /> 대화 시작
+              </button>
+              {user && (
+                <button
+                  onClick={handleToggleFavorite}
+                  disabled={favLoading}
+                  aria-label="즐겨찾기"
+                  style={{ ...softBtn, color: isFavorited ? '#ef4444' : c.textPrimary }}
+                >
+                  <Heart size={17} fill={isFavorited ? 'currentColor' : 'none'} /> 즐겨찾기
+                </button>
+              )}
+              {canFork && (
+                <button onClick={handleFork} disabled={forkLoading} style={softBtn}>
+                  {forkLoading ? '복사 중...' : <><Copy size={16} /> 내 캐릭터로 복사</>}
+                </button>
+              )}
+              {isOwner && (
+                <button onClick={() => navigate(`/edit/${persona.id}`)} style={softBtn}>
+                  <Pencil size={16} /> 수정하기
+                </button>
+              )}
+            </div>
+
+            <Section title="성격" c={c}>
+              <p style={{ color: c.textSecondary, lineHeight: 1.8, margin: 0, whiteSpace: 'pre-wrap' }}>{persona.personality}</p>
+            </Section>
+            {persona.background && (
+              <Section title="배경스토리" c={c}>
+                <p style={{ color: c.textSecondary, lineHeight: 1.8, margin: 0, whiteSpace: 'pre-wrap' }}>{persona.background}</p>
+              </Section>
+            )}
+
+            {canReport && (
+              <button
+                onClick={() => setShowReportModal(true)}
+                style={{ marginTop: '0.5rem', background: 'none', border: 'none', color: c.textMuted, cursor: 'pointer', fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: 0 }}
+              >
+                <Flag size={13} /> 이 캐릭터 신고하기
+              </button>
+            )}
           </div>
-        )}
-
-        <div style={{ display: 'flex', gap: '0.625rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
-          <button
-            onClick={handleChat}
-            style={{ flex: '1 1 auto', minWidth: isMobile ? '100%' : '160px', background: '#2b4cff', color: 'white', border: 'none', borderRadius: '12px', padding: '0.75rem 1.5rem', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(43,76,255,0.35)' }}
-          >
-            대화 시작하기
-          </button>
-
-          {user && (
-            <button
-              onClick={handleToggleFavorite}
-              disabled={favLoading}
-              style={{ padding: '0.75rem 1.25rem', borderRadius: '12px', border: `1.5px solid ${isFavorited ? '#ef4444' : c.borderStrong}`, background: isFavorited ? (c.isDark ? '#2d1a1a' : '#fff5f5') : c.bgCard, color: isFavorited ? '#ef4444' : c.textSecondary, cursor: 'pointer', fontSize: '0.9375rem', fontWeight: 600, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.375rem' }}
-            >
-              <Heart size={16} fill={isFavorited ? 'currentColor' : 'none'} /> 즐겨찾기
-            </button>
-          )}
-
-          {canFork && (
-            <button
-              onClick={handleFork}
-              disabled={forkLoading}
-              style={{ padding: '0.75rem 1.25rem', borderRadius: '12px', border: `1.5px solid ${c.borderStrong}`, background: c.bgCard, color: c.textSecondary, cursor: 'pointer', fontSize: '0.9375rem', fontWeight: 600, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.375rem' }}
-            >
-              {forkLoading ? '복사 중...' : <><Copy size={16} /> 복사</>}
-            </button>
-          )}
-
-          {canReport && (
-            <button
-              onClick={() => setShowReportModal(true)}
-              style={{ padding: '0.75rem 1rem', borderRadius: '12px', border: `1.5px solid ${c.borderStrong}`, background: c.bgCard, color: c.textMuted, cursor: 'pointer', fontSize: '0.875rem', fontWeight: 500, whiteSpace: 'nowrap' }}
-            >
-              신고
-            </button>
-          )}
         </div>
-
-        <Section title="성격" c={c}>
-          <p style={{ color: c.textSecondary, lineHeight: 1.7, margin: 0 }}>{persona.personality}</p>
-        </Section>
-
-        {persona.background && (
-          <Section title="배경스토리" c={c}>
-            <p style={{ color: c.textSecondary, lineHeight: 1.7, margin: 0 }}>{persona.background}</p>
-          </Section>
-        )}
-
-        {isOwner && (
-          <button
-            onClick={() => navigate(`/edit/${persona.id}`)}
-            style={{ width: '100%', padding: '0.75rem', borderRadius: '12px', border: `1.5px solid ${c.borderStrong}`, background: 'none', color: c.textSecondary, cursor: 'pointer', fontSize: '0.9375rem', fontWeight: 500, marginTop: '0.5rem' }}
-          >
-            수정하기
-          </button>
-        )}
       </div>
 
       {showReportModal && (
@@ -297,8 +283,8 @@ export default function PersonaDetailPage() {
 
 function Section({ title, children, c }: { title: string; children: React.ReactNode; c: ReturnType<typeof useThemeColors> }) {
   return (
-    <div style={{ background: c.bgCard, borderRadius: '16px', padding: '1.25rem 1.5rem', border: `1px solid ${c.border}`, marginBottom: '1rem' }}>
-      <h3 style={{ color: c.textLabel, fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 0.75rem 0' }}>{title}</h3>
+    <div style={{ background: c.bgCard, borderRadius: '24px', padding: '1.5rem 1.625rem', marginTop: '1rem' }}>
+      <h3 style={{ color: c.textPrimary, fontSize: '1rem', fontWeight: 800, margin: '0 0 0.75rem 0' }}>{title}</h3>
       {children}
     </div>
   )

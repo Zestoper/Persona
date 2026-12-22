@@ -37,6 +37,6 @@ export async function generatedAvatar(name: string) {
 
 export function resolveAvatarSrc(avatarUrl: string | null | undefined) {
   if (!avatarUrl) return null
-  return avatarUrl.startsWith('http') ? avatarUrl : `${import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:8000'}${avatarUrl}`
+  return /^(https?:|blob:|data:)/.test(avatarUrl) ? avatarUrl : `${import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:8000'}${avatarUrl}`
 }
 
